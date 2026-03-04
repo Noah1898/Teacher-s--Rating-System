@@ -1,0 +1,402 @@
+/* ==========================================
+   RATING FORM STYLES
+   Dynamic form with progress indicator
+   ========================================== */
+
+/* ========== FORM PROGRESS INDICATOR ========== */
+.form-progress {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2.5rem;
+    padding: 1.5rem 0;
+}
+
+.progress-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1;
+}
+
+.progress-dot {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--bg-tertiary);
+    border: 2px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    transition: all var(--transition-base);
+}
+
+.progress-step.active .progress-dot {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+    box-shadow: 0 0 16px rgba(26, 60, 52, 0.4);
+    transform: scale(1.1);
+}
+
+.progress-step span {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--text-tertiary);
+    text-align: center;
+}
+
+.progress-line {
+    flex: 0.5;
+    height: 2px;
+    background: var(--border-color);
+    margin: 0 0.5rem;
+    transition: background var(--transition-base);
+}
+
+.progress-step.active ~ .progress-line,
+.progress-line.active {
+    background: var(--primary);
+}
+
+/* ========== RATE TEACHER MODAL OVERRIDE ========== */
+.rate-dialog-new {
+    max-width: 700px;
+    width: min(96%, 700px);
+}
+
+#rateTeacherModal .modal-header {
+    padding: 2rem 2rem 1.5rem;
+}
+
+#rateTeacherModal .modal-content-premium {
+    padding: 2rem 2rem 2.5rem;
+}
+
+/* ========== FORM FIELDS ENHANCED ========== */
+.form-field {
+    margin-bottom: 1.75rem;
+}
+
+.form-field label {
+    display: block;
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    margin-bottom: 0.65rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.form-field label i {
+    font-size: 1rem;
+    color: var(--primary);
+}
+
+/* Enhanced Select Wrapper */
+.select-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.select-wrapper select {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    padding-right: 2.5rem;
+    background: var(--bg-secondary);
+    border: 1.5px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    cursor: pointer;
+    appearance: none;
+    transition: all var(--transition-base));
+}
+
+.select-wrapper select:hover:not(:disabled) {
+    border-color: var(--primary);
+    box-shadow: 0 0 12px rgba(26, 60, 52, 0.15);
+}
+
+.select-wrapper select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 16px rgba(26, 60, 52, 0.25);
+    background: var(--bg-tertiary);
+}
+
+.select-wrapper select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: var(--bg-tertiary);
+}
+
+.select-icon {
+    position: absolute;
+    right: 1rem;
+    pointer-events: none;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+.field-hint {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-tertiary);
+    margin-top: 0.4rem;
+    margin-left: 0.25rem;
+}
+
+/* ========== SUBJECT CONTEXT ========== */
+.subject-context {
+    font-size: 0.85rem;
+    color: var(--primary);
+    margin-top: 0.5rem;
+    font-weight: 500;
+    animation: slideInUp 300ms ease;
+}
+
+/* ========== FORM DIVIDER ========== */
+.form-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-color), transparent);
+    margin: 2rem 0;
+}
+
+/* ========== STAR RATING NEW STYLE ========== */
+.star-rating-new {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.star-rating-new input {
+    display: none;
+}
+
+.star-label {
+    font-size: 2.5rem;
+    color: var(--border-color);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.star-rating-new input:checked ~ label,
+.star-label:hover,
+.star-label:hover ~ .star-label {
+    color: var(--primary);
+    text-shadow: 0 0 8px rgba(26, 60, 52, 0.6);
+    transform: scale(1.2);
+}
+
+.star-rating-new input[value="1"]:checked ~ label[for="newStar1"],
+.star-rating-new input[value="2"]:checked ~ label[for="newStar2"],
+.star-rating-new input[value="3"]:checked ~ label[for="newStar3"],
+.star-rating-new input[value="4"]:checked ~ label[for="newStar4"],
+.star-rating-new input[value="5"]:checked ~ label[for="newStar5"] {
+    color: var(--primary);
+}
+
+/* Hover effect on star rating */
+.star-rating-new:hover .star-label {
+    color: var(--primary);
+    opacity: 0.7;
+}
+
+/* ========== RATING FEEDBACK ========== */
+.rating-feedback {
+    text-align: center;
+    padding: 1rem;
+    background: linear-gradient(135deg, rgba(26, 60, 52, 0.05), rgba(107, 191, 89, 0.05));
+    border-radius: var(--radius-md);
+    border-left: 4px solid var(--primary);
+    min-height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rating-text {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+/* ========== TEXTAREA ENHANCED ========== */
+#newFeedback {
+    width: 100%;
+    padding: 1rem;
+    background: var(--bg-secondary);
+    border: 1.5px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    resize: vertical;
+    transition: all var(--transition-base));
+}
+
+#newFeedback:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 16px rgba(26, 60, 52, 0.25);
+    background: var(--bg-tertiary);
+}
+
+#newFeedback::placeholder {
+    color: var(--text-tertiary);
+}
+
+/* ========== CHARACTER COUNTER ========== */
+.char-count {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--text-tertiary);
+}
+
+/* ========== CHECKBOX ENHANCED ========== */
+.form-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+}
+
+.form-checkbox input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: var(--primary);
+}
+
+.form-checkbox label {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin: 0;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* ========== SUBMIT BUTTON ========== */
+.submit-rating-btn {
+    margin-top: 1.5rem;
+    padding: 1rem 2rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.submit-rating-btn:hover {
+    transform: translateY(-3px);
+}
+
+.submit-rating-btn:active {
+    transform: translateY(-1px);
+}
+
+/* ========== ANIMATIONS ========== */
+@keyframes pulse {
+    0% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    .form-progress {
+        margin-bottom: 1.5rem;
+    }
+
+    .progress-dot {
+        width: 36px;
+        height: 36px;
+        font-size: 0.8rem;
+    }
+
+    .progress-step span {
+        font-size: 0.65rem;
+    }
+
+    .progress-line {
+        margin: 0 0.25rem;
+    }
+
+    .rate-dialog-new {
+        max-width: 100%;
+    }
+
+    #rateTeacherModal .modal-content-premium {
+        padding: 1.5rem;
+    }
+
+    .star-label {
+        font-size: 2rem;
+    }
+
+    .form-field {
+        margin-bottom: 1.25rem;
+    }
+
+    .form-divider {
+        margin: 1.5rem 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .form-progress {
+        flex-wrap: wrap;
+        margin-bottom: 1rem;
+    }
+
+    .progress-line {
+        display: none;
+    }
+
+    .progress-step {
+        flex: 0 0 33.33%;
+        margin-bottom: 0.75rem;
+    }
+
+    .progress-dot {
+        width: 32px;
+        height: 32px;
+    }
+
+    .star-label {
+        font-size: 1.8rem;
+    }
+
+    .star-rating-new {
+        gap: 0.5rem;
+    }
+}

@@ -1,0 +1,8 @@
+----------------------------------
+Date: 2026-02-06
+Department: Computer Science
+Teacher: Dr. Rajesh Kumar
+Subject: Data Structures
+Rating: 5
+Feedback: Excellent teaching methods and very helpful!
+----------------------------------

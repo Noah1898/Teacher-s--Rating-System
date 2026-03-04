@@ -1,0 +1,218 @@
+/* ==========================================
+   THEME SELECTOR STYLES
+   Dropdown menu for theme selection
+   ========================================== */
+
+/* Theme Selector Container */
+.theme-selector {
+    position: relative;
+    display: inline-block;
+    margin-left: auto;
+    margin-right: 16px;
+}
+
+/* Theme Trigger Button */
+.theme-trigger {
+    background: transparent;
+    border: 2px solid var(--color-primary);
+    color: var(--color-primary);
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 200ms ease;
+    font-family: var(--font-sans);
+}
+
+.theme-trigger:hover {
+    background-color: var(--color-light);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.theme-trigger:active {
+    transform: translateY(0);
+}
+
+.theme-trigger i {
+    font-size: 16px;
+}
+
+/* Theme Menu (Dropdown) */
+.theme-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    background-color: var(--color-white);
+    border: 2px solid var(--color-light);
+    border-radius: 12px;
+    min-width: 220px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px) scale(0.95);
+    transition: all 200ms ease;
+    z-index: 1000;
+    overflow: hidden;
+}
+
+/* Show theme menu when active */
+.theme-selector.active .theme-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+/* Theme Menu Header */
+.theme-menu::before {
+    content: 'Select Theme';
+    display: block;
+    padding: 12px 16px;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    color: white;
+    font-weight: 600;
+    font-size: 13px;
+    border-bottom: 1px solid var(--color-light);
+}
+
+/* Theme Options */
+.theme-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 12px 16px;
+    text-align: left;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    transition: all 150ms ease;
+    border-left: 3px solid transparent;
+}
+
+.theme-option:hover {
+    background-color: var(--color-light);
+    transform: translateX(4px);
+}
+
+.theme-option.active {
+    background-color: var(--color-light);
+    border-left-color: var(--color-primary);
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.theme-option.active::after {
+    content: '✓';
+    margin-left: auto;
+    font-weight: bold;
+    color: var(--color-primary);
+}
+
+/* Theme Color Dot */
+.theme-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid rgba(0, 0, 0, 0.1);
+    flex-shrink: 0;
+}
+
+/* Theme-specific body classes for advanced styling */
+body.theme-green-classic {
+    --theme-name: 'Green Classic';
+}
+
+body.theme-blue-tech {
+    --theme-name: 'Blue Tech';
+}
+
+body.theme-purple-modern {
+    --theme-name: 'Purple Modern';
+}
+
+body.theme-orange-energy {
+    --theme-name: 'Orange Energy';
+}
+
+body.theme-dark-mode {
+    --theme-name: 'Dark Mode';
+}
+
+body.theme-light-mode {
+    --theme-name: 'Light Mode';
+}
+
+body.theme-gradient-premium {
+    --theme-name: 'Gradient Premium';
+}
+
+/* Responsive theme selector */
+@media (max-width: 768px) {
+    .theme-selector {
+        margin-right: 8px;
+    }
+
+    .theme-trigger {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+
+    .theme-menu {
+        min-width: 180px;
+        right: -10px;
+    }
+
+    .theme-option {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+}
+
+/* Animation for theme menu appearance */
+@keyframes themeMenuAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Smooth color transitions throughout the app */
+* {
+    transition: background-color 200ms ease, 
+                color 200ms ease, 
+                border-color 200ms ease,
+                box-shadow 200ms ease;
+}
+
+/* Quick transition for interactive elements */
+button, a, input, textarea, select {
+    transition: all 150ms ease;
+}
+
+/* Accessibility improvements for theme selection */
+.theme-trigger:focus,
+.theme-option:focus {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 2px;
+}
+
+/* Print styles - preserve current theme colors */
+@media print {
+    .theme-selector {
+        display: none;
+    }
+}

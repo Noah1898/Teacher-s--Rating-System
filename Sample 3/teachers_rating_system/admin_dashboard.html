@@ -1,0 +1,2077 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - EduRate TN</title>
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Theme variables and selector to match main site theme -->
+    <link rel="stylesheet" href="./static/theme-variables.css">
+    <link rel="stylesheet" href="./static/theme-selector.css">
+
+    <!-- Chart.js for Charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Google Identity Services -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+    <style>
+        /* ===============================================
+           ADMIN DASHBOARD - PREMIUM STYLING
+           =============================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Green Classic Theme - Matching Main Page */
+            --primary-color: #1A3C34;
+            --secondary-color: #6BBF59;
+            --accent-color: #F2C57C;
+            --success-color: #27AE60;
+            --danger-color: #E74C3C;
+            --warning-color: #F39C12;
+
+            /* Neutral Colors */
+            --bg-primary: #FAFBF9;
+            --bg-secondary: #FFFFFF;
+            --bg-tertiary: #E8F3F0;
+            --text-primary: #2C3E50;
+            --text-secondary: #666666;
+            --border-color: #D4E4D4;
+
+            /* Spacing */
+            --spacing-xs: 4px;
+            --spacing-sm: 8px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+
+            /* Shadows */
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+
+            /* Border Radius */
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        /* ===============================================
+           LAYOUT - SIDEBAR + MAIN
+           =============================================== */
+
+        .dashboard-container {
+            display: flex;
+            height: 100vh;
+            background: var(--bg-primary);
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(135deg, #1A3C34, #2D5F53);
+            color: white;
+            padding: var(--spacing-lg);
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-xl);
+            padding-bottom: var(--spacing-lg);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .sidebar-icon {
+            font-size: 32px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 12px;
+            border-radius: var(--radius-md);
+        }
+
+        .sidebar-title h2 {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .sidebar-title p {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-top: 2px;
+        }
+
+        .nav-menu {
+            list-style: none;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .nav-item {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            padding: var(--spacing-md) var(--spacing-lg);
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            border: 2px solid transparent;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(4px);
+        }
+
+        .nav-link.active {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-link i {
+            font-size: 18px;
+            width: 24px;
+        }
+
+        .sidebar-footer {
+            position: absolute;
+            bottom: var(--spacing-lg);
+            left: var(--spacing-lg);
+            right: var(--spacing-lg);
+            padding-top: var(--spacing-lg);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .user-details h4 {
+            font-size: 14px;
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .user-details p {
+            font-size: 12px;
+            opacity: 0.8;
+            margin: 0;
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: var(--spacing-md);
+            background: rgba(239, 68, 68, 0.3);
+            color: white;
+            border: 1px solid rgba(239, 68, 68, 0.5);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-sm);
+        }
+
+        .logout-btn:hover {
+            background: rgba(239, 68, 68, 0.5);
+            box-shadow: 0 0 10px rgba(239, 68, 68, 0.3);
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            overflow-y: auto;
+            padding: var(--spacing-xl);
+        }
+
+        /* ===============================================
+           HEADER
+           =============================================== */
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-xl);
+            padding-bottom: var(--spacing-lg);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-left h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .header-left p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .header-right {
+            display: flex;
+            gap: var(--spacing-lg);
+            align-items: center;
+        }
+
+        .search-box {
+            position: relative;
+            width: 250px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: var(--spacing-md) var(--spacing-lg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(91, 78, 255, 0.1);
+        }
+
+        .search-box i {
+            position: absolute;
+            right: var(--spacing-lg);
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: var(--spacing-md);
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+
+        .icon-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        /* ===============================================
+           STATS CARDS - 4x4 GRID LAYOUT
+           =============================================== */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .stat-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-card-icon {
+            font-size: 28px;
+            margin-bottom: var(--spacing-md);
+            width: 50px;
+            height: 50px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stat-card:nth-child(1) .stat-card-icon {
+            background: linear-gradient(135deg, #1A3C34, #2D5F53);
+            color: white;
+        }
+
+        .stat-card:nth-child(2) .stat-card-icon {
+            background: linear-gradient(135deg, #6BBF59, #5BA851);
+            color: white;
+        }
+
+        .stat-card:nth-child(3) .stat-card-icon {
+            background: linear-gradient(135deg, #F2C57C, #E8B856);
+            color: #1A3C34;
+        }
+
+        .stat-card:nth-child(4) .stat-card-icon {
+            background: linear-gradient(135deg, #27AE60, #219653);
+            color: white;
+        }
+
+        .stat-card:nth-child(5) .stat-card-icon {
+            background: linear-gradient(135deg, #1A3C34, #2D5F53);
+            color: white;
+        }
+
+        .stat-card:nth-child(6) .stat-card-icon {
+            background: linear-gradient(135deg, #6BBF59, #5BA851);
+            color: white;
+        }
+
+        .stat-card:nth-child(7) .stat-card-icon {
+            background: linear-gradient(135deg, #F2C57C, #E8B856);
+            color: #1A3C34;
+        }
+
+        .stat-card:nth-child(8) .stat-card-icon {
+            background: linear-gradient(135deg, #27AE60, #219653);
+            color: white;
+        }
+
+        .stat-card:nth-child(9) .stat-card-icon {
+            background: linear-gradient(135deg, #1A3C34, #2D5F53);
+            color: white;
+        }
+
+        .stat-card:nth-child(10) .stat-card-icon {
+            background: linear-gradient(135deg, #6BBF59, #5BA851);
+            color: white;
+        }
+
+        .stat-card:nth-child(11) .stat-card-icon {
+            background: linear-gradient(135deg, #F2C57C, #E8B856);
+            color: #1A3C34;
+        }
+
+        .stat-card:nth-child(12) .stat-card-icon {
+            background: linear-gradient(135deg, #27AE60, #219653);
+            color: white;
+        }
+
+        .stat-card:nth-child(13) .stat-card-icon {
+            background: linear-gradient(135deg, #1A3C34, #2D5F53);
+            color: white;
+        }
+
+        .stat-card:nth-child(14) .stat-card-icon {
+            background: linear-gradient(135deg, #6BBF59, #5BA851);
+            color: white;
+        }
+
+        .stat-card:nth-child(15) .stat-card-icon {
+            background: linear-gradient(135deg, #F2C57C, #E8B856);
+            color: #1A3C34;
+        }
+
+        .stat-card:nth-child(16) .stat-card-icon {
+            background: linear-gradient(135deg, #27AE60, #219653);
+            color: white;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .stat-change {
+            font-size: 12px;
+            color: var(--success-color);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .stat-change.negative {
+            color: var(--danger-color);
+        }
+
+        /* ===============================================
+           TOP TEACHER CARD
+           =============================================== */
+
+        .top-teacher-card {
+            background: linear-gradient(135deg, #1A3C34, #2D5F53);
+            color: white;
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            margin-bottom: var(--spacing-xl);
+            box-shadow: var(--shadow-lg);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-xl);
+            align-items: center;
+        }
+
+        .teacher-info h3 {
+            font-size: 24px;
+            margin-bottom: var(--spacing-md);
+            font-weight: 700;
+        }
+
+        .teacher-detail {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .teacher-detail-label {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .teacher-detail-value {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .stars {
+            color: #FCD34D;
+            letter-spacing: 2px;
+        }
+
+        .teacher-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--spacing-lg);
+            text-align: center;
+            padding-top: var(--spacing-lg);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .teacher-stat-item h4 {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-bottom: var(--spacing-sm);
+            font-weight: 500;
+        }
+
+        .teacher-stat-item p {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        /* ===============================================
+           CHARTS SECTION
+           =============================================== */
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .chart-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-md);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .chart-header h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .chart-options {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+
+        .chart-option-btn {
+            padding: 4px 12px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+            color: var(--text-secondary);
+        }
+
+        .chart-option-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+
+        /* ===============================================
+           TEACHERS TABLE
+           =============================================== */
+
+        .teachers-section {
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .section-header h2 {
+            font-size: 22px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .view-all-btn {
+            padding: var(--spacing-md) var(--spacing-lg);
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            color: var(--primary-color);
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .view-all-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .table-wrapper {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: var(--bg-tertiary);
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        th {
+            padding: var(--spacing-md) var(--spacing-lg);
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: var(--spacing-md) var(--spacing-lg);
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        tbody tr:hover {
+            background: var(--bg-tertiary);
+        }
+
+        .teacher-name {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            font-weight: 600;
+        }
+
+        .teacher-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1A3C34, #6BBF59);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .rating-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--bg-tertiary);
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .rating-badge.high {
+            color: var(--success-color);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .rating-badge.medium {
+            color: var(--warning-color);
+            background: rgba(245, 158, 11, 0.1);
+        }
+
+        .rating-badge.low {
+            color: var(--danger-color);
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .action-btn {
+            padding: 6px 12px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+            color: var(--text-secondary);
+        }
+
+        .action-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        /* ===============================================
+           RESPONSIVE DESIGN
+           =============================================== */
+
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 240px;
+            }
+
+            .main-content {
+                margin-left: 240px;
+                padding: var(--spacing-lg);
+            }
+
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .top-teacher-card {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: static;
+                padding: var(--spacing-lg);
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: var(--spacing-lg);
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: var(--spacing-lg);
+            }
+
+            .header-right {
+                width: 100%;
+                flex-direction: column;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .sidebar-footer {
+                position: static;
+                border-top: 1px solid rgba(255, 255, 255, 0.2);
+                margin-top: var(--spacing-lg);
+                padding-top: var(--spacing-lg);
+            }
+
+            .nav-menu {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: var(--spacing-md);
+            }
+
+            table {
+                font-size: 13px;
+            }
+
+            th,
+            td {
+                padding: var(--spacing-sm) var(--spacing-md);
+            }
+        }
+
+        /* ===============================================
+           ANIMATIONS
+           =============================================== */
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stat-card,
+        .chart-card,
+        .top-teacher-card,
+        .table-wrapper {
+            animation: fadeIn 0.6s ease;
+        }
+
+        .stat-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .stat-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .stat-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .stat-card:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        /* COLLEGE MODAL STYLES */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .modal.fade-in {
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: #fff;
+            padding: 24px;
+            border-radius: var(--radius-lg);
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .btn-small,
+        .btn-sm,
+        .btn-xs {
+            padding: 4px 8px;
+            margin-left: 4px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        // redirect to index if not logged in / check roles
+        let userRole = localStorage.getItem('userRole');
+        let currentCollegeIndex = null;
+        // if token available, decode to update role
+        const token = localStorage.getItem('authToken');
+        if (token) {
+            try {
+                const payload = JSON.parse(atob(token.split('.')[1]));
+                if (payload.role) userRole = payload.role;
+                if (payload.college !== undefined) currentCollegeIndex = payload.college;
+                // store back for compatibility
+                if (userRole) localStorage.setItem('userRole', userRole);
+                if (currentCollegeIndex !== null) localStorage.setItem('userCollege', currentCollegeIndex);
+            } catch (e) { console.warn('Failed to parse token', e); }
+        }
+        if (userRole !== 'superAdmin' && userRole !== 'collegeAdmin') {
+            window.location.href = 'index.html';
+        }
+        if (userRole === 'collegeAdmin') {
+            if (currentCollegeIndex === null || isNaN(currentCollegeIndex)) {
+                window.location.href = 'index.html';
+            }
+        }
+
+        function logoutAdmin() {
+            localStorage.removeItem('userRole');
+            localStorage.removeItem('userCollege');
+            window.location.href = 'index.html';
+        }
+    </script>
+    <!-- MAIN DASHBOARD CONTAINER -->
+    <div class="dashboard-container">
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="sidebar">
+            <!-- Sidebar Header -->
+            <div class="sidebar-header">
+                <div class="sidebar-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="sidebar-title">
+                    <h2>EduRate</h2>
+                    <p>Admin Panel</p>
+                </div>
+            </div>
+
+            <!-- Navigation Menu -->
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a class="nav-link active" onclick="switchPage('dashboard')">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" onclick="switchPage('teachers')">
+                        <i class="fas fa-user-tie"></i>
+                        <span>Teachers</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" onclick="switchPage('feedback')">
+                        <i class="fas fa-comments"></i>
+                        <span>Feedback</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" onclick="switchPage('analytics')">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Analytics</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" onclick="switchPage('colleges')">
+                        <i class="fas fa-university"></i>
+                        <span>Colleges</span>
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Sidebar Footer -->
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar" id="sidebarAvatar">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div class="user-details">
+                        <h4 id="sidebarUserName">Principal</h4>
+                        <p id="sidebarUserRole">Administrator</p>
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="logoutAdmin()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- Dashboard Header -->
+            <div class="dashboard-header">
+                <div class="header-left">
+                    <h1>Dashboard</h1>
+                    <p id="currentDate"></p>
+                </div>
+                <div class="header-right">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search teachers...">
+                    </div>
+                    <div class="header-actions">
+                        <button class="icon-btn" title="Notifications">
+                            <i class="fas fa-bell"></i>
+                        </button>
+                        <button class="icon-btn" title="Settings">
+                            <i class="fas fa-cog"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION: DASHBOARD -->
+            <div id="section-dashboard">
+
+                <!-- STATS CARDS -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-card-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-label">Total Ratings</div>
+                        <div class="stat-value" id="totalRatings">0</div>
+                        <div class="stat-change">
+                            <i class="fas fa-arrow-up"></i>
+                            <span id="ratingsChange">+0 this month</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-card-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-label">Total Teachers</div>
+                        <div class="stat-value" id="totalTeachers">0</div>
+                        <div class="stat-change">
+                            <i class="fas fa-arrow-up"></i>
+                            <span id="teachersChange">All active</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-card-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="stat-label">Average Rating</div>
+                        <div class="stat-value" id="averageRating">0.0</div>
+                        <div class="stat-change">
+                            <i class="fas fa-star"></i>
+                            <span id="ratingPercent">Out of 5.0</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-card-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div class="stat-label">Top Department</div>
+                        <div class="stat-value" id="topDept">CSE</div>
+                        <div class="stat-change">
+                            <i class="fas fa-check"></i>
+                            <span id="deptRating">4.5/5 avg</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TOP TEACHER HIGHLIGHT -->
+                <div class="top-teacher-card">
+                    <div class="teacher-info">
+                        <h3 id="topTeacherName">Loading...</h3>
+                        <div class="teacher-detail">
+                            <span class="teacher-detail-label">Rating:</span>
+                            <span class="stars" id="topTeacherStars">★★★★★</span>
+                        </div>
+                        <div class="teacher-detail">
+                            <span class="teacher-detail-label">Department:</span>
+                            <span class="teacher-detail-value" id="topTeacherDept">CSE</span>
+                        </div>
+                        <div class="teacher-detail">
+                            <span class="teacher-detail-label">Subject:</span>
+                            <span class="teacher-detail-value" id="topTeacherSubject">Data Structures</span>
+                        </div>
+                    </div>
+                    <div class="teacher-stats">
+                        <div class="teacher-stat-item">
+                            <h4>Average Score</h4>
+                            <p id="topTeacherScore">4.6</p>
+                        </div>
+                        <div class="teacher-stat-item">
+                            <h4>Total Reviews</h4>
+                            <p id="topTeacherReviews">42</p>
+                        </div>
+                        <div class="teacher-stat-item">
+                            <h4>Engagement</h4>
+                            <p>Excellent</p>
+                        </div>
+                        <div class="teacher-stat-item">
+                            <h4>Status</h4>
+                            <p style="color: #10B981;">Active</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CHARTS SECTION -->
+                <div class="charts-grid">
+                    <!-- Department Performance Chart -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Department Performance</h3>
+                            <div class="chart-options">
+                                <button class="chart-option-btn active">Month</button>
+                                <button class="chart-option-btn">Year</button>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="deptChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Ratings Distribution Chart -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Ratings Distribution</h3>
+                            <div class="chart-options">
+                                <button class="chart-option-btn active">All</button>
+                                <button class="chart-option-btn">Semester</button>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="ratingChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+            </div> <!-- /#section-dashboard -->
+
+            <!-- SECTION: TEACHERS -->
+            <div id="section-teachers" style="display:none;">
+                <!-- TEACHERS TABLE -->
+                <div class="teachers-section">
+                    <div class="section-header">
+                        <h2>Top Rated Teachers</h2>
+                        <button class="view-all-btn" onclick="viewAllTeachers()">View All</button>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Teacher Name</th>
+                                        <th>Department</th>
+                                        <th>Subject</th>
+                                        <th>Rating</th>
+                                        <th>Reviews</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="teachersTable">
+                                    <tr>
+                                        <td colspan="6" style="text-align: center; padding: 40px;">Loading teachers...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div> <!-- /#section-teachers -->
+
+            <!-- SECTION: FEEDBACK (empty placeholder, will be populated from localStorage) -->
+            <div id="section-feedback" style="display:none;">
+                <div class="section-title">
+                    <i class="fas fa-comments"></i> Recent Feedback
+                </div>
+                <div id="feedbackContainer">
+                    <p style="color:var(--text-secondary);">No feedback to display yet.</p>
+                </div>
+            </div>
+
+            <!-- SECTION: ANALYTICS (reuse charts-grid) -->
+            <div id="section-analytics" style="display:none;">
+                <div class="section-title">
+                    <i class="fas fa-chart-bar"></i> Analytics
+                </div>
+                <div class="charts-grid">
+                    <!-- Department Performance Chart -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Department Performance</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="deptChartAnalytics"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Ratings Distribution Chart -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Ratings Distribution</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="ratingChartAnalytics"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- COLLEGE CREATION / EDIT MODAL -->
+        <div id="collegeModal" class="modal" style="display:none;">
+            <div class="modal-content" style="max-width:800px;">
+                <span class="modal-close" onclick="closeCollegeModal()">&times;</span>
+                <h2 id="collegeModalTitle">Create New College</h2>
+                <form id="collegeForm" onsubmit="saveCollege(event)">
+                    <!-- step indicators -->
+                    <div class="form-steps" style="display:flex;gap:8px;margin-bottom:16px;">
+                        <div class="step active">1</div>
+                        <div class="step-line"></div>
+                        <div class="step">2</div>
+                    </div>
+                    <div id="step1" class="step-content">
+                        <div class="form-group">
+                            <label>College Name</label>
+                            <input type="text" id="collegeName" required />
+                        </div>
+                        <div class="form-group">
+                            <label>Address</label>
+                            <textarea id="collegeAddress"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Logo</label>
+                            <input type="file" id="collegeLogo" accept="image/*" />
+                        </div>
+                        <!-- admins section -->
+                        <div class="form-group">
+                            <label>Administrators</label>
+                            <div id="adminsContainer"></div>
+                            <button type="button" class="btn-secondary" onclick="addAdmin()">+ Add Admin</button>
+                            <small class="field-hint">Each admin needs username & password</small>
+                        </div>
+                        <button type="button" class="btn-primary" onclick="goToCollegeStep(2)">Next →</button>
+                    </div>
+                    <div id="step2" class="step-content" style="display:none;">
+                        <div id="departmentsContainer"></div>
+                        <button type="button" class="btn-secondary" onclick="addDepartment()">+ Add Department</button>
+                        <div style="margin-top:16px;">
+                            <button type="button" class="btn-secondary" onclick="goToCollegeStep(1)">← Back</button>
+                            <button type="submit" class="btn-primary">Save College</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- COLLEGE PROFILE MODAL -->
+        <div id="collegeProfileModal" class="modal" style="display:none;">
+            <div class="modal-content" style="max-width:800px;">
+                <span class="modal-close" onclick="closeCollegeProfile()">&times;</span>
+                <div id="collegeProfileContent"></div>
+            </div>
+        </div>
+
+        <script>
+            // ===============================================
+            // ADMIN DASHBOARD - JAVASCRIPT LOGIC
+            // ===============================================
+
+            console.log('🎨 Admin Dashboard Loading...');
+
+            // ===== DUMMY DATA (Simulating Backend) =====
+            const dummyTeachers = [
+                { id: 1, name: 'Dr. S. Rajesh', dept: 'CSE', subject: 'Data Structures', rating: 4.8, reviews: 45 },
+                { id: 2, name: 'Prof. K. Murugan', dept: 'ECE', subject: 'Electronics', rating: 4.6, reviews: 38 },
+                { id: 3, name: 'Ms. P. Kavitha', dept: 'MECH', subject: 'Thermodynamics', rating: 4.5, reviews: 32 },
+                { id: 4, name: 'Mr. R. Arun Kumar', dept: 'CIVIL', subject: 'Structures', rating: 4.3, reviews: 28 },
+                { id: 5, name: 'Dr. V. Senthil', dept: 'EEE', subject: 'Power Systems', rating: 4.7, reviews: 41 },
+                { id: 6, name: 'Ms. L. Priya', dept: 'BIOMEDICAL', subject: 'Biomechanics', rating: 4.4, reviews: 25 },
+                { id: 7, name: 'Mr. M. Balaji', dept: 'CSE', subject: 'Database Systems', rating: 4.5, reviews: 36 },
+            ];
+
+            let dashboardData = {
+                totalRatings: 0,
+                averageRating: 0,
+                teachers: dummyTeachers
+            };
+
+            // ===== INITIALIZE DASHBOARD =====
+            document.addEventListener('DOMContentLoaded', function () {
+                console.log('📊 Admin Dashboard Initialized');
+                loadDashboardData();
+                initializeCharts();
+                initializeAnalyticsCharts();
+                updateUI();
+                setCurrentDate();
+                setupNavigation();
+
+                // adjust UI based on role
+                if (userRole === 'collegeAdmin') {
+                    // hide colleges link
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        if ((link.textContent || '').toLowerCase().includes('college')) {
+                            link.style.display = 'none';
+                        }
+                    });
+                    // update header title
+                    const cols = JSON.parse(localStorage.getItem('colleges') || '[]');
+                    const name = cols[currentCollegeIndex] ? cols[currentCollegeIndex].name : 'College';
+                    document.querySelector('.header-left h1').textContent = name + ' Dashboard';
+                }
+            });
+
+            // ===== LOAD DATA FROM LOCALSTORAGE =====
+            function loadDashboardData() {
+                console.log('📂 Loading data from localStorage...');
+
+                const ratingsData = localStorage.getItem('teacherRatings');
+
+                if (ratingsData) {
+                    try {
+                        const ratings = JSON.parse(ratingsData);
+                        console.log('✅ Found', ratings.length, 'ratings in localStorage');
+
+                        // if college admin, filter ratings to that college only
+                        let filteredRatings = ratings;
+                        if (userRole === 'collegeAdmin' && currentCollegeIndex !== null) {
+                            filteredRatings = ratings.filter(r => parseInt(r.college, 10) === currentCollegeIndex);
+                            console.log('🔍 College admin view -', filteredRatings.length, 'ratings for college index', currentCollegeIndex);
+                        }
+
+                        dashboardData.totalRatings = filteredRatings.length;
+
+                        if (filteredRatings.length > 0) {
+                            const totalScore = filteredRatings.reduce((sum, r) => sum + r.rating, 0);
+                            dashboardData.averageRating = (totalScore / filteredRatings.length).toFixed(1);
+                        }
+
+                        // recalc unique teacher count for this dataset
+                        const teacherSet = new Set(filteredRatings.map(r => r.teacher));
+                        dashboardData.uniqueTeachers = teacherSet.size;
+
+                        // compute department stats and distribution
+                        dashboardData.deptStats = {};
+                        dashboardData.distribution = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+                        filteredRatings.forEach(rating => {
+                            const teacher = dashboardData.teachers.find(t => t.name === rating.teacher);
+                            if (teacher) {
+                                teacher.reviews = (teacher.reviews || 0) + 1;
+                            }
+                            const dept = rating.department || 'Unknown';
+                            const val = parseFloat(rating.rating) || 0;
+                            if (!dashboardData.deptStats[dept]) {
+                                dashboardData.deptStats[dept] = { sum: 0, count: 0 };
+                            }
+                            dashboardData.deptStats[dept].sum += val;
+                            dashboardData.deptStats[dept].count += 1;
+                            if (val >= 1 && val <= 5) dashboardData.distribution[val]++;
+                        });
+
+                    } catch (error) {
+                        console.warn('⚠️ Error parsing ratings:', error);
+                    }
+                } else {
+                    console.log('ℹ️ No ratings found, using sample data');
+                }
+            }
+
+            // ===== UPDATE UI =====
+            function updateUI() {
+                console.log('🎨 Updating UI with data...');
+
+                document.getElementById('totalRatings').textContent = dashboardData.totalRatings;
+                document.getElementById('totalTeachers').textContent = (dashboardData.uniqueTeachers !== undefined) ? dashboardData.uniqueTeachers : dashboardData.teachers.length;
+                document.getElementById('averageRating').textContent = dashboardData.averageRating;
+
+                const topTeacher = dashboardData.teachers.reduce((max, t) =>
+                    t.rating > max.rating ? t : max
+                );
+
+                if (topTeacher) {
+                    document.getElementById('topTeacherName').textContent = topTeacher.name;
+                    document.getElementById('topTeacherDept').textContent = topTeacher.dept;
+                    document.getElementById('topTeacherSubject').textContent = topTeacher.subject;
+                    document.getElementById('topTeacherScore').textContent = topTeacher.rating;
+                    document.getElementById('topTeacherReviews').textContent = topTeacher.reviews;
+
+                    const stars = '★'.repeat(Math.round(topTeacher.rating)) +
+                        '☆'.repeat(5 - Math.round(topTeacher.rating));
+                    document.getElementById('topTeacherStars').textContent = stars;
+                }
+
+                populateTable();
+                console.log('✅ UI Updated');
+            }
+
+            // ===== POPULATE TEACHERS TABLE =====
+            function populateTable() {
+                const tbody = document.getElementById('teachersTable');
+                let list;
+                if (userRole === 'collegeAdmin' && currentCollegeIndex !== null) {
+                    // reconstruct teacher info from ratings belonging to this college
+                    const ratings = JSON.parse(localStorage.getItem('teacherRatings') || '[]');
+                    const map = {};
+                    ratings.filter(r => parseInt(r.college, 10) === currentCollegeIndex)
+                        .forEach(r => {
+                            if (!map[r.teacher]) {
+                                map[r.teacher] = { name: r.teacher, dept: r.department, subject: r.subject, reviews: 0, total: 0, rating: 0 };
+                            }
+                            map[r.teacher].reviews += 1;
+                            map[r.teacher].total += parseFloat(r.rating) || 0;
+                        });
+                    list = Object.values(map).map(t => {
+                        t.rating = t.reviews ? (t.total / t.reviews) : 0;
+                        return t;
+                    });
+                } else {
+                    list = dashboardData.teachers.slice();
+                }
+                const sorted = list.sort((a, b) => b.rating - a.rating).slice(0, 10);
+
+                tbody.innerHTML = sorted.map(teacher => `
+                <tr>
+                    <td>
+                        <div class="teacher-name">
+                            <div class="teacher-avatar">${teacher.name.charAt(0)}</div>
+                            <span>${teacher.name}</span>
+                        </div>
+                    </td>
+                    <td>${teacher.dept}</td>
+                    <td>${teacher.subject}</td>
+                    <td>
+                        <span class="rating-badge high">
+                            ⭐ ${teacher.rating.toFixed(1)}/5
+                        </span>
+                    </td>
+                    <td>${teacher.reviews}</td>
+                    <td>
+                        <button class="action-btn" onclick="viewTeacher('${teacher.name}')">
+                            View Details
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+            }
+
+            // ===== CHART.JS CONFIGURATION =====
+            let deptChartInstance, ratingChartInstance;
+            let deptChartAnalytics, ratingChartAnalytics;
+
+            function initializeCharts() {
+                console.log('📈 Initializing charts...');
+
+                // attempt to fetch stats from server if available
+                let deptLabels = [];
+                let deptValues = [];
+                let dist = null;
+                const useLocal = () => {
+                    // fallback use computed dashboardData
+                    deptLabels = [];
+                    deptValues = [];
+                    if (dashboardData.deptStats) {
+                        for (const [dept, stats] of Object.entries(dashboardData.deptStats)) {
+                            deptLabels.push(dept);
+                            deptValues.push((stats.sum / stats.count).toFixed(2));
+                        }
+                    }
+                    dist = dashboardData.distribution || { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+                    renderCharts();
+                };
+
+                apiFetch('/api/department-stats').then(r => r.json()).then(data => {
+                    if (data.success && data.departments) {
+                        deptLabels = data.departments.map(d => d.department);
+                        deptValues = data.departments.map(d => d.average_rating.toFixed(2));
+                        // also fetch distribution
+                        return apiFetch('/api/top-teachers');
+                    }
+                    throw new Error('no dept data');
+                }).then(r => r.json()).then(d => {
+                    if (d.success && d.teachers) {
+                        dist = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+                        d.teachers.forEach(t => {
+                            const rating = Math.round(t.average_rating);
+                            if (dist[rating] !== undefined) dist[rating]++;
+                        });
+                    }
+                    renderCharts();
+                }).catch(err => {
+                    console.warn('Using local chart data due to', err);
+                    useLocal();
+                });
+
+                function renderCharts() {
+                    // if dist still null useLocal to compute
+                    if (dist === null) dist = dashboardData.distribution || { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+
+                    // render or update charts with deptLabels/values, dist
+                    const deptCtx = document.getElementById('deptChart').getContext('2d');
+                    if (deptChartInstance) deptChartInstance.destroy();
+                    deptChartInstance = new Chart(deptCtx, {
+                        type: 'bar',
+                        data: {
+                            labels: deptLabels,
+                            datasets: [{
+                                label: 'Average Rating',
+                                data: deptValues,
+                                backgroundColor: deptLabels.map(() => '#6BBF59'),
+                                borderRadius: 8,
+                                borderSkipped: false,
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: { legend: { display: false } },
+                            scales: {
+                                y: { beginAtZero: true, max: 5, grid: { drawBorder: false } }
+                            }
+                        }
+                    });
+
+                    const ratingCtx = document.getElementById('ratingChart').getContext('2d');
+                    if (ratingChartInstance) ratingChartInstance.destroy();
+                    ratingChartInstance = new Chart(ratingCtx, {
+                        type: 'doughnut',
+                        data: {
+                            labels: ['5 Stars', '4 Stars', '3 Stars', '2 Stars', '1 Star'],
+                            datasets: [{
+                                data: [dist[5] || 0, dist[4] || 0, dist[3] || 0, dist[2] || 0, dist[1] || 0],
+                                backgroundColor: ['#10B981', '#06B6D4', '#F59E0B', '#EF4444', '#9CA3AF'],
+                                borderColor: '#FFFFFF', borderWidth: 2
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: { legend: { position: 'bottom', labels: { padding: 15 } } }
+                        }
+                    });
+
+                    console.log('✅ Charts initialized');
+                }
+            }
+
+
+
+            // Initialize analytics charts (duplicate of main charts for the analytics page)
+            function initializeAnalyticsCharts() {
+                try {
+                    const deptCtxA = document.getElementById('deptChartAnalytics').getContext('2d');
+                    deptChartAnalytics = new Chart(deptCtxA, deptChartInstance.config);
+
+                    const ratingCtxA = document.getElementById('ratingChartAnalytics').getContext('2d');
+                    ratingChartAnalytics = new Chart(ratingCtxA, ratingChartInstance.config);
+                } catch (e) {
+                    console.warn('⚠️ Analytics charts not initialized yet:', e);
+                }
+            }
+
+            // ===== HELPER FUNCTIONS =====
+
+            function setCurrentDate() {
+                const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+                const today = new Date().toLocaleDateString('en-US', options);
+                document.getElementById('currentDate').textContent = today;
+            }
+
+            function switchPage(page) {
+                console.log('📄 Switching to page:', page);
+
+                // prevent college-admin from viewing college list
+                if (userRole === 'collegeAdmin' && page === 'colleges') {
+                    console.warn('🔐 College admin not allowed to access colleges list');
+                    return;
+                }
+
+                // Sections to toggle
+                const sections = ['dashboard', 'teachers', 'feedback', 'analytics', 'colleges'];
+                sections.forEach(s => {
+                    const el = document.getElementById('section-' + s);
+                    if (el) el.style.display = (s === page) ? 'block' : 'none';
+                });
+
+                // Update sidebar active state (match by text)
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    const txt = (link.textContent || '').toLowerCase();
+                    if (txt.indexOf(page) !== -1) link.classList.add('active'); else link.classList.remove('active');
+                });
+            }
+
+            function setupNavigation() {
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.addEventListener('click', function (e) {
+                        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                        this.classList.add('active');
+                    });
+                });
+            }
+
+            function viewTeacher(name) {
+                // Create a lightweight modal with teacher details
+                const teacher = dashboardData.teachers.find(t => t.name === name);
+                const modalId = 'teacherModal';
+                // Remove existing modal
+                const old = document.getElementById(modalId);
+                if (old) old.remove();
+
+                const modal = document.createElement('div');
+                modal.id = modalId;
+                modal.style.cssText = 'position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.5);z-index:2000;padding:20px;';
+
+                const card = document.createElement('div');
+                card.style.cssText = 'background:white;border-radius:12px;padding:20px;max-width:520px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,0.2);';
+
+                card.innerHTML = `
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                    <h3 style="margin:0">${teacher.name}</h3>
+                    <button style="border:none;background:none;font-size:18px;cursor:pointer;" onclick="document.getElementById('${modalId}').remove()">✕</button>
+                </div>
+                <p style="color:var(--text-secondary);margin-bottom:8px">${teacher.dept} • ${teacher.subject}</p>
+                <p style="font-size:20px;margin:8px 0"><strong>Rating:</strong> ${teacher.rating.toFixed(1)} / 5</p>
+                <p style="margin:8px 0"><strong>Total reviews:</strong> ${teacher.reviews}</p>
+                <div style="margin-top:12px;text-align:right">
+                    <button class="btn btn-secondary" onclick="document.getElementById('${modalId}').remove()">Close</button>
+                </div>
+            `;
+
+                modal.appendChild(card);
+                document.body.appendChild(modal);
+            }
+
+            function viewAllTeachers() {
+                // Show teachers section
+                switchPage('teachers');
+            }
+
+            function logoutAdmin() {
+                // clear stored role/college/token and go back to landing page
+                localStorage.removeItem('userRole');
+                localStorage.removeItem('userCollege');
+                localStorage.removeItem('authToken');
+                localStorage.removeItem('googleUser');
+                localStorage.removeItem('userName');
+                localStorage.removeItem('userEmail');
+                localStorage.removeItem('loginMethod');
+                if (typeof google !== 'undefined' && google.accounts) {
+                    google.accounts.id.disableAutoSelect();
+                }
+                console.log('🚪 Logging out...');
+                window.location.href = 'index.html';
+            }
+
+            // --------- COLLEGE MANAGEMENT HELPERS ---------
+            let editingCollegeIndex = null;
+
+            function loadColleges() {
+                const raw = localStorage.getItem('colleges') || '[]';
+                let list = [];
+                try { list = JSON.parse(raw); } catch (e) { console.warn('bad colleges data', e); }
+                dashboardData.colleges = list;
+                renderCollegeList();
+                // fetch from server to update
+                apiFetch('/api/colleges').then(res => res.json()).then(d => {
+                    if (d.success && d.colleges) {
+                        // merge with local copy to preserve passwords on admins
+                        const local = JSON.parse(localStorage.getItem('colleges') || '[]');
+                        const merged = d.colleges.map((remoteCol, idx) => {
+                            const localCol = local[idx] || {};
+                            const mergedAdmins = (remoteCol.admins || []).map((a, ai) => {
+                                const localAdmin = (localCol.admins || [])[ai] || {};
+                                return {
+                                    username: a.username || localAdmin.username || '',
+                                    password: localAdmin.password || '' // keep plaintext if available
+                                };
+                            });
+                            return { ...remoteCol, admins: mergedAdmins };
+                        });
+                        dashboardData.colleges = merged;
+                        localStorage.setItem('colleges', JSON.stringify(merged));
+                        renderCollegeList();
+                    }
+                }).catch(e => {/* ignore */ });
+            }
+
+            function renderCollegeList() {
+                const tbody = document.getElementById('collegesTableBody');
+                if (!tbody) return;
+                const cols = dashboardData.colleges || [];
+                if (cols.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:40px;">No colleges yet</td></tr>';
+                    return;
+                }
+                tbody.innerHTML = cols.map((c, i) => `
+                <tr>
+                    <td>${c.name}</td>
+                    <td>${c.address || ''}</td>
+                    <td>${c.departments ? c.departments.length : 0}</td>
+                    <td>
+                        <button class="action-btn" onclick="openCollegeProfile(${i})">View</button>
+                        <button class="action-btn" onclick="openCollegeModal(${i})">Edit</button>
+                        <button class="action-btn" onclick="deleteCollege(${i})">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+            }
+
+            function openCollegeModal(index) {
+                editingCollegeIndex = (typeof index === 'number') ? index : null;
+                const title = document.getElementById('collegeModalTitle');
+                const form = document.getElementById('collegeForm');
+                const nameIn = document.getElementById('collegeName');
+                const addrIn = document.getElementById('collegeAddress');
+                const logoIn = document.getElementById('collegeLogo');
+                const deptContainer = document.getElementById('departmentsContainer');
+                const adminsContainer = document.getElementById('adminsContainer');
+                deptContainer.innerHTML = '';
+                adminsContainer.innerHTML = '';
+                if (index != null) {
+                    title.textContent = 'Edit College';
+                    const data = dashboardData.colleges[index];
+                    nameIn.value = data.name || '';
+                    addrIn.value = data.address || '';
+                    // logo is not reloaded for simplicity
+                    if (data.departments) {
+                        data.departments.forEach(d => addDepartment(d));
+                    }
+                    if (data.admins) {
+                        data.admins.forEach(a => addAdmin(a));
+                    }
+                } else {
+                    title.textContent = 'Create New College';
+                    form.reset();
+                }
+                showModal('collegeModal');
+            }
+
+            function closeCollegeModal() {
+                hideModal('collegeModal');
+            }
+
+            function openCollegeProfile(index) {
+                const col = dashboardData.colleges[index];
+                const content = document.getElementById('collegeProfileContent');
+                if (!col || !content) return;
+                let html = `<h2>${col.name}</h2>`;
+                if (col.address) html += `<p>${col.address}</p>`;
+                if (col.logo) html += `<img src="${col.logo}" alt="Logo" style="max-height:100px;display:block;margin:16px 0;"/>`;
+                if (col.admins && col.admins.length > 0) {
+                    html += '<h3>Administrators</h3>';
+                    col.admins.forEach(a => {
+                        html += `<p>${a.username}</p>`;
+                    });
+                }
+                html += '<h3>Departments</h3>';
+                if (col.departments && col.departments.length > 0) {
+                    col.departments.forEach(d => {
+                        html += `<div style="margin-bottom:12px;"><strong>${d.name}</strong>`;
+                        if (d.years) {
+                            d.years.forEach(y => {
+                                html += `<div style="margin-left:16px;"><em>Year ${y.year}</em>`;
+                                if (y.semesters) {
+                                    y.semesters.forEach(s => {
+                                        html += `<div style="margin-left:16px;"><u>Sem ${s.sem}</u>`;
+                                        if (s.subjects) html += `<p>Subjects: ${s.subjects.map(x => x.name).join(', ')}</p>`;
+                                        if (s.teachers) html += `<p>Teachers: ${s.teachers.map(x => x.name).join(', ')}</p>`;
+                                        html += `</div>`;
+                                    });
+                                }
+                                html += `</div>`;
+                            });
+                        }
+                        html += `</div>`;
+                    });
+                } else {
+                    html += '<p>No departments added yet.</p>';
+                }
+                content.innerHTML = html;
+                showModal('collegeProfileModal');
+            }
+
+            function closeCollegeProfile() {
+                hideModal('collegeProfileModal');
+            }
+
+            function goToCollegeStep(step) {
+                const s1 = document.getElementById('step1');
+                const s2 = document.getElementById('step2');
+                const steps = document.querySelectorAll('#collegeModal .step');
+                if (step === 1) {
+                    s1.style.display = '';
+                    s2.style.display = 'none';
+                } else if (step === 2) {
+                    s1.style.display = 'none';
+                    s2.style.display = '';
+                }
+                steps.forEach((el, idx) => {
+                    el.classList.toggle('active', idx + 1 === step);
+                    if (idx + 1 < step) el.classList.add('completed'); else el.classList.remove('completed');
+                });
+            }
+
+            function addDepartment(existing = null) {
+                const container = document.getElementById('departmentsContainer');
+                const div = document.createElement('div');
+                div.className = 'dept-block';
+                div.style.border = '1px solid #ccc'; div.style.padding = '8px'; div.style.marginBottom = '8px';
+                div.innerHTML = `
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <input type="text" placeholder="Department Name" class="dept-name" required />
+                    <button type="button" onclick="this.closest('.dept-block').remove()">✕</button>
+                </div>
+                <div class="yearsContainer"></div>
+                <button type="button" class="btn-small" onclick="addYear(this)">+ Year</button>
+            `;
+                container.appendChild(div);
+                if (existing) {
+                    div.querySelector('.dept-name').value = existing.name || '';
+                    if (existing.years) existing.years.forEach(y => addYear(div.querySelector('button.btn-small'), y));
+                }
+            }
+
+            function addYear(buttonOrExisting, existing = null) {
+                let parent;
+                if (buttonOrExisting instanceof HTMLElement) {
+                    parent = buttonOrExisting.closest('.dept-block').querySelector('.yearsContainer');
+                } else {
+                    parent = buttonOrExisting; // for prefill path
+                }
+                const yearDiv = document.createElement('div');
+                yearDiv.className = 'year-block';
+                yearDiv.style.border = '1px dashed #aaa'; yearDiv.style.padding = '6px'; yearDiv.style.margin = '6px 0';
+                yearDiv.innerHTML = `
+                <div style="display:flex;gap:8px;align-items:center;">
+                    <label>Year:</label>
+                    <select class="year-select">
+                        <option>1</option><option>2</option><option>3</option><option>4</option>
+                    </select>
+                    <button type="button" onclick="this.closest('.year-block').remove()">✕</button>
+                </div>
+                <div class="semestersContainer"></div>
+                <button type="button" class="btn-sm" onclick="addSemester(this)">+ Semester</button>
+            `;
+                parent.appendChild(yearDiv);
+                if (existing) {
+                    yearDiv.querySelector('.year-select').value = existing.year || '1';
+                    if (existing.semesters) existing.semesters.forEach(s => addSemester(yearDiv.querySelector('button.btn-sm'), s));
+                } else {
+                    // when adding a fresh year we automatically create two semesters
+                    addSemester(yearDiv.querySelector('button.btn-sm'));
+                    addSemester(yearDiv.querySelector('button.btn-sm'));
+                }
+            }
+
+            function addSemester(buttonOrExisting, existing = null) {
+                let parent;
+                if (buttonOrExisting instanceof HTMLElement) {
+                    parent = buttonOrExisting.closest('.year-block').querySelector('.semestersContainer');
+                } else {
+                    parent = buttonOrExisting;
+                }
+                const semDiv = document.createElement('div');
+                semDiv.className = 'sem-block';
+                semDiv.style.border = '1px dotted #bbb'; semDiv.style.padding = '4px'; semDiv.style.margin = '4px 0';
+                semDiv.innerHTML = `
+                <div style="display:flex;gap:8px;align-items:center;">
+                    <label>Sem:</label>
+                    <select class="sem-select"><option>1</option><option>2</option></select>
+                    <button type="button" onclick="this.closest('.sem-block').remove()">✕</button>
+                </div>
+                <div class="subjectsContainer"></div>
+                <button type="button" class="btn-xs" onclick="addSubject(this)">+ Subject</button>
+                <div class="teachersContainer"></div>
+                <button type="button" class="btn-xs" onclick="addTeacher(this)">+ Teacher</button>
+            `;
+                parent.appendChild(semDiv);
+                if (existing) {
+                    semDiv.querySelector('.sem-select').value = existing.sem || '1';
+                    if (existing.subjects) existing.subjects.forEach(s => addSubject(semDiv.querySelector('button.btn-xs'), s));
+                    if (existing.teachers) existing.teachers.forEach(t => addTeacher(semDiv.querySelectorAll('button.btn-xs')[1], t));
+                }
+            }
+
+            function addSubject(button, existing = null) {
+                const container = button.closest('.sem-block').querySelector('.subjectsContainer');
+                const input = document.createElement('input');
+                input.type = 'text'; input.placeholder = 'Subject name'; input.className = 'subject-name';
+                if (existing && existing.name) input.value = existing.name;
+                container.appendChild(input);
+            }
+
+            function addTeacher(button, existing = null) {
+                const container = button.closest('.sem-block').querySelector('.teachersContainer');
+                const input = document.createElement('input');
+                input.type = 'text'; input.placeholder = 'Teacher name'; input.className = 'teacher-name';
+                if (existing && existing.name) input.value = existing.name;
+                container.appendChild(input);
+            }
+
+            // -------- ADMIN ACCOUNT HELPERS --------
+            function addAdmin(existing = null) {
+                const container = document.getElementById('adminsContainer');
+                const div = document.createElement('div');
+                div.className = 'admin-block';
+                div.style.border = '1px solid #ccc'; div.style.padding = '8px'; div.style.marginBottom = '8px';
+                div.innerHTML = `
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <input type="text" placeholder="Username" class="admin-username" required />
+                    <button type="button" onclick="this.closest('.admin-block').remove()">✕</button>
+                </div>
+                <div style="margin-top:6px;">
+                    <input type="password" placeholder="Password" class="admin-password" required />
+                </div>
+            `;
+                container.appendChild(div);
+                if (existing) {
+                    div.querySelector('.admin-username').value = existing.username || '';
+                    div.querySelector('.admin-password').value = existing.password || '';
+                }
+            }
+
+            function collectCollegeFromForm() {
+                const name = document.getElementById('collegeName').value.trim();
+                const address = document.getElementById('collegeAddress').value.trim();
+                const logoFile = document.getElementById('collegeLogo').files[0];
+                return new Promise((resolve) => {
+                    if (logoFile) {
+                        const reader = new FileReader();
+                        reader.onload = () => {
+                            resolve({ name, address, logo: reader.result, departments: collectDepartments(), admins: collectAdmins() });
+                        };
+                        reader.readAsDataURL(logoFile);
+                    } else {
+                        resolve({ name, address, logo: '', departments: collectDepartments(), admins: collectAdmins() });
+                    }
+                });
+            }
+
+            function collectAdmins() {
+                const admins = [];
+                document.querySelectorAll('#adminsContainer .admin-block').forEach(b => {
+                    const user = b.querySelector('.admin-username')?.value.trim();
+                    const pass = b.querySelector('.admin-password')?.value;
+                    if (user && pass) {
+                        admins.push({ username: user, password: pass });
+                    }
+                });
+                return admins;
+            }
+
+            function collectDepartments() {
+                const depts = [];
+                document.querySelectorAll('#departmentsContainer .dept-block').forEach(d => {
+                    const deptName = d.querySelector('.dept-name').value.trim();
+                    if (!deptName) return;
+                    const years = [];
+                    d.querySelectorAll('.year-block').forEach(y => {
+                        const yearNum = y.querySelector('.year-select').value;
+                        const sems = [];
+                        y.querySelectorAll('.sem-block').forEach(s => {
+                            const semNum = s.querySelector('.sem-select').value;
+                            const subjects = [];
+                            s.querySelectorAll('.subject-name').forEach(sub => { if (sub.value) subjects.push({ name: sub.value }); });
+                            const teachers = [];
+                            s.querySelectorAll('.teacher-name').forEach(t => { if (t.value) teachers.push({ name: t.value }); });
+                            sems.push({ sem: semNum, subjects, teachers });
+                        });
+                        years.push({ year: yearNum, semesters: sems });
+                    });
+                    depts.push({ name: deptName, years });
+                });
+                return depts;
+            }
+
+            function saveCollege(event) {
+                event.preventDefault();
+                collectCollegeFromForm().then(college => {
+                    let list = dashboardData.colleges || [];
+                    if (editingCollegeIndex != null) {
+                        list[editingCollegeIndex] = college;
+                    } else {
+                        list.push(college);
+                    }
+                    localStorage.setItem('colleges', JSON.stringify(list));
+                    dashboardData.colleges = list;
+                    renderCollegeList();
+                    closeCollegeModal();
+
+                    // also persist to backend if available
+                    try {
+                        const url = '/api/colleges';
+                        const opts = {
+                            method: editingCollegeIndex != null ? 'PUT' : 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: editingCollegeIndex != null ? JSON.stringify({ colleges: list }) : JSON.stringify(college)
+                        };
+                        apiFetch(url, opts).then(r => r.json()).then(d => {
+                            console.log('College synced to server', d);
+                        }).catch(e => console.warn('Failed to sync college to server', e));
+                    } catch (e) {
+                        console.warn('Backend sync not supported', e);
+                    }
+                });
+            }
+
+            function deleteCollege(idx) {
+                if (confirm('Remove this college?')) {
+                    let list = dashboardData.colleges || [];
+                    list.splice(idx, 1);
+                    localStorage.setItem('colleges', JSON.stringify(list));
+                    dashboardData.colleges = list;
+                    renderCollegeList();
+                }
+            }
+
+            // simple show/hide helpers for modal
+            function showModal(id) { document.getElementById(id).style.display = 'block'; document.getElementById(id).classList.add('fade-in'); }
+            function hideModal(id) { document.getElementById(id).style.display = 'none'; document.getElementById(id).classList.remove('fade-in'); }
+
+            // Auto-refresh data every 30 seconds
+            setInterval(() => {
+                console.log('🔄 Auto-refreshing...');
+                loadDashboardData();
+                updateUI();
+                loadColleges();
+            }, 30000);
+
+            loadColleges();
+
+            console.log('✅ Admin Dashboard Ready');
+        </script>
+        <!-- Theme system integration (matches main site) -->
+        <script src="./static/theme-system.js"></script>
+        <script src="./static/google-auth.js"></script>
+        <script>
+            // Update sidebar with Google user info if available
+            (function () {
+                const gu = localStorage.getItem('googleUser');
+                if (gu) {
+                    try {
+                        const user = JSON.parse(gu);
+                        const avatar = document.getElementById('sidebarAvatar');
+                        const name = document.getElementById('sidebarUserName');
+                        const role = document.getElementById('sidebarUserRole');
+                        if (avatar && user.picture) {
+                            avatar.innerHTML = '<img src="' + user.picture + '" style="width:40px;height:40px;border-radius:50%;" onerror="this.outerHTML=\'<i class=fas fa-user-shield></i>\'">';
+                        }
+                        if (name) name.textContent = user.name || 'User';
+                        if (role) role.textContent = user.email || 'Administrator';
+                    } catch (e) { }
+                }
+            })();
+        </script>
+</body>
+
+</html>

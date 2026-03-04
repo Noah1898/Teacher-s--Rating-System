@@ -1,0 +1,17 @@
+[
+  {
+    "username": "testuser",
+    "password_hash": "scrypt:32768:8:1$jsZb1A7UkGBD3Tp0$c1561786e76499f7843c45792717f88c183c0d01162f486624f6a3bde96e07dacc815f50c3cae62bb0530e3b10ce82daa51f14f5cc8a83fd33aa8efe4c51a65a",
+    "created_at": "2026-02-17 12:57:17"
+  },
+  {
+    "username": "alice",
+    "password_hash": "scrypt:32768:8:1$f9AyDlhlU7chzKR0$15a14c4f955cdc82bc58a4dbbde0ee1acc64f403a8c7f918310c0dc614afce49f494e2eb381c99d13685e42ad5e168ac85842f4c7064f24e80083810cf3e80fe",
+    "created_at": "2026-02-17 12:57:45"
+  },
+  {
+    "username": "bob",
+    "password_hash": "scrypt:32768:8:1$Xfuti94IrUY2Wymq$a4bd76302b7581396c55c126140356e99a6320f6adf274ea608aef6f11c8faf3213aac521221dbf01fca3e992d5ae25aa65c9f8c16557d591657d36ef265a6f3",
+    "created_at": "2026-02-17 13:00:13"
+  }
+]

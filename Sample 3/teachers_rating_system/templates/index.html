@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduRate TN - Tamil Nadu Teachers Rating Platform</title>
+
+    <!-- CSS Files - Luxury Nature Design -->
+    <link rel="stylesheet" href="./static/theme-variables.css">
+    <link rel="stylesheet" href="./static/theme-selector.css">
+    <link rel="stylesheet" href="./static/premium.css">
+    <link rel="stylesheet" href="./static/animations.css">
+    <link rel="stylesheet" href="./static/modal-system.css">
+    <link rel="stylesheet" href="./static/form-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts for Luxury Typography -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Google Identity Services -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+    <style>
+        /* Google Auth Styles */
+        .google-signin-divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 1.2rem 0;
+            color: var(--text-secondary, #888);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .google-signin-divider::before,
+        .google-signin-divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid var(--border-color, #ddd);
+        }
+
+        .google-signin-divider::before {
+            margin-right: 12px;
+        }
+
+        .google-signin-divider::after {
+            margin-left: 12px;
+        }
+
+        .google-btn-wrapper {
+            display: flex;
+            justify-content: center;
+            margin: 0.5rem 0;
+        }
+
+        .google-user-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            margin-right: 6px;
+            vertical-align: middle;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .google-user-menu {
+            position: fixed;
+            top: 70px;
+            right: 20px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            z-index: 9999;
+            min-width: 280px;
+            overflow: hidden;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .google-user-menu-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            background: linear-gradient(135deg, #1A3C34, #2D5F53);
+            color: #fff;
+        }
+
+        .google-menu-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .google-menu-info strong {
+            display: block;
+            font-size: 15px;
+        }
+
+        .google-menu-info small {
+            opacity: 0.85;
+            font-size: 12px;
+        }
+
+        .google-user-menu-actions {
+            padding: 8px;
+        }
+
+        .google-menu-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 10px 14px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 14px;
+            border-radius: 8px;
+            color: #333;
+            transition: background 0.2s;
+        }
+
+        .google-menu-btn:hover {
+            background: #f5f5f5;
+        }
+
+        .google-menu-logout {
+            color: #E74C3C;
+        }
+
+        .google-menu-logout:hover {
+            background: #fde8e8;
+        }
+
+        .google-auth-toast {
+            position: fixed;
+            bottom: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #1A3C34, #2D5F53);
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            transition: bottom 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        .google-auth-toast.show {
+            bottom: 30px;
+        }
+
+        .google-auth-toast i {
+            font-size: 20px;
+            color: #6BBF59;
+        }
+
+        .signup-btn {
+            background: linear-gradient(135deg, #4285F4, #34A853) !important;
+            color: #fff !important;
+            border-radius: 20px !important;
+            padding: 8px 18px !important;
+            font-weight: 600 !important;
+            transition: all 0.3s ease !important;
+        }
+        .signup-btn:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 4px 15px rgba(66,133,244,0.4) !important;
+        }
+        .signup-btn i {
+            margin-right: 4px;
+        }
+    </style>
+</head>
+
+<body class="light-mode luxury-theme green-classic">
+    <!-- PREMIUM TOP BAR WITH CONTROLS -->
+    <div class="premium-top-bar">
+        <button class="control-btn" id="themeToggle" title="Toggle Theme">
+            <i class="fas fa-moon"></i>
+        </button>
+        <button class="control-btn" id="langToggle" title="Language">EN/TN</button>
+    </div>
+
+    <!-- PREMIUM NAVIGATION BAR -->
+    <nav class="premium-navbar">
+        <div class="nav-wrapper">
+            <div class="nav-brand">
+                <div class="brand-icon">
+                    <i class="fas fa-star-circle"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>EduRate TN</h1>
+                    <p>Teacher Rating Platform</p>
+                </div>
+            </div>
+
+            <!-- HAMBURGER MENU -->
+            <button class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <!-- NAVIGATION MENU -->
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#" class="nav-item active" data-section="home">Home</a></li>
+                <li><a href="#" class="nav-item" onclick="openRateTeacher(event)">Rate Teacher</a></li>
+                <li><a href="#" class="nav-item" onclick="openAboutUs(event)">About Us</a></li>
+                <li><a href="#" class="nav-item" onclick="openContactUs(event)">Contact Us</a></li>
+                <li><a href="#" class="nav-item" onclick="openSupportUs(event)">Support Us</a></li>
+                <li><a href="#" class="nav-item login-btn" onclick="openAdminLogin(event)"><i class="fas fa-lock"></i> Admin Login</a></li>
+                <li><a href="#" class="nav-item signup-btn" onclick="handleGoogleSignUp(event)"><i class="fab fa-google"></i> Sign Up</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- PREMIUM HERO SECTION -->
+    <section class="hero-section">
+        <!-- Animated Background Elements -->
+        <div class="hero-gradient"></div>
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+
+        <div class="hero-content">
+            <div class="hero-badge">Welcome to EduRate TN</div>
+            <h1 class="hero-title">
+                <span class="title-word">Empower</span>
+                <span class="title-word">Your</span>
+                <span class="title-word">Voice</span>
+            </h1>
+            <p class="hero-subtitle">
+                Rate your teachers. Share your feedback. Drive educational excellence across Tamil Nadu.
+            </p>
+
+            <!-- CTA BUTTONS -->
+            <div class="hero-cta">
+                <button class="btn-primary premium-btn" onclick="openRateTeacher(event)">
+                    <span class="btn-icon"><i class="fas fa-star"></i></span>
+                    <span class="btn-text">Rate a Teacher</span>
+                </button>
+                <button class="btn-secondary premium-btn" onclick="scrollToStats()">
+                    <span class="btn-icon"><i class="fas fa-chart-bar"></i></span>
+                    <span class="btn-text">View Rankings</span>
+                </button>
+                <button id="signupBtn" class="btn-secondary premium-btn" onclick="handleSignupClick()">
+                    <span class="btn-icon"><i class="fas fa-user-plus"></i></span>
+                    <span class="btn-text">Sign Up</span>
+                </button>
+            </div>
+
+            <!-- STATS SECTION -->
+            <div class="hero-stats">
+                <div class="stat-box">
+                    <span class="stat-number" data-count="0">0</span>
+                    <span class="stat-label">Ratings</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number" data-count="0">0</span>
+                    <span class="stat-label">Teachers</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number" data-count="0">0</span>
+                    <span class="stat-label">Departments</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number" data-count="0" id="statColleges">0</span>
+                    <span class="stat-label">Colleges</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS SECTION -->
+    <section id="stats-section" class="stats-showcase">
+        <div class="section-header">
+            <h2>Platform Statistics</h2>
+            <p>Real-time insights from Tamil Nadu educators</p>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-card premium-card">
+                <div class="stat-icon primary-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>Teachers Rated</h3>
+                <p class="stat-value" id="statTeachers">0</p>
+            </div>
+            <div class="stat-card premium-card">
+                <div class="stat-icon secondary-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <h3>Total Ratings</h3>
+                <p class="stat-value" id="statRatings">0</p>
+            </div>
+            <div class="stat-card premium-card">
+                <div class="stat-icon accent-icon">
+                    <i class="fas fa-fire"></i>
+                </div>
+                <h3>Avg. Rating</h3>
+                <p class="stat-value" id="statAverage">0.0</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BACKDROP FOR MODALS -->
+    <div class="modal-backdrop" id="modalBackdrop" onclick="closeAllModals()"></div>
+
+    <!-- ============ PREMIUM MODALS ============ -->
+
+    <!-- ABOUT US MODAL (Premium) -->
+    <div id="aboutModal" class="premium-modal">
+        <div class="modal-dialog">
+            <button class="modal-dismiss" onclick="closeAboutUs()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <h2>About EduRate TN</h2>
+                <p>Our Mission & Vision</p>
+            </div>
+            <div class="modal-content-premium">
+                <div class="about-hero">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <p class="about-text">
+                    Created by <strong>Giftlin Sam and his Team</strong>.
+                </p>
+                <p class="about-text">
+                    We are passionate about building smart educational platforms that empower students and institutions
+                    across Tamil Nadu.
+                </p>
+                <div class="about-mission">
+                    <h3><i class="fas fa-target"></i> Our Mission</h3>
+                    <p>Create transparent, fair, and technology-driven teacher evaluation systems that drive educational
+                        excellence.</p>
+                </div>
+                <div class="about-footer">
+                    <p>Developed by <strong>Giftlin Sam & Team</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT US MODAL (Premium) -->
+    <div id="contactModal" class="premium-modal">
+        <div class="modal-dialog">
+            <button class="modal-dismiss" onclick="closeContactUs()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <h2>Get in Touch</h2>
+                <p>Connect with us across platforms</p>
+            </div>
+            <div class="modal-content-premium">
+                <!-- Email Section -->
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Email Us</h3>
+                    <p><a href="mailto:giftlinsamk@gmail.com">giftlinsamk@gmail.com</a></p>
+                </div>
+
+                <!-- Social Links -->
+                <h3 style="margin-top: 30px; margin-bottom: 15px;">Follow Us</h3>
+                <div class="social-grid">
+                    <div class="social-card">
+                        <div class="social-icon youtube-bg">
+                            <i class="fab fa-youtube"></i>
+                        </div>
+                        <h4>YouTube</h4>
+                        <p>noah1711</p>
+                        <button class="social-btn" onclick="window.open('https://youtube.com/@noah1711', '_blank')">
+                            Visit Channel
+                        </button>
+                    </div>
+
+                    <div class="social-card">
+                        <div class="social-icon instagram-bg">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                        <h4>Instagram</h4>
+                        <p>noah1711</p>
+                        <button class="social-btn" onclick="window.open('https://instagram.com/noah1711', '_blank')">
+                            Follow Now
+                        </button>
+                    </div>
+
+                    <div class="social-card">
+                        <div class="social-icon discord-bg">
+                            <i class="fab fa-discord"></i>
+                        </div>
+                        <h4>Discord</h4>
+                        <p>noah1711</p>
+                        <button class="social-btn" onclick="showAlert('Join Discord: noah1711')">
+                            Join Now
+                        </button>
+                    </div>
+                </div>
+
+                <p class="contact-tip">💡 Search <strong>'noah1711'</strong> on all platforms to connect with us.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUPPORT US MODAL (Premium) -->
+    <div id="supportModal" class="premium-modal">
+        <div class="modal-dialog">
+            <button class="modal-dismiss" onclick="closeSupportUs()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <h2>Support Our Work</h2>
+                <p><i class="fas fa-heart"></i> Help us make education better</p>
+            </div>
+            <div class="modal-content-premium">
+                <p class="support-intro">
+                    Your contribution helps us maintain and improve EduRate TN for students and educators across Tamil
+                    Nadu.
+                </p>
+
+                <!-- Donation Options -->
+                <h3>Choose Amount</h3>
+                <div class="donation-cards">
+                    <button class="donation-card" onclick="selectDonation(100, this)">
+                        <span class="donation-amount">₹100</span>
+                        <span class="donation-label">Basic</span>
+                    </button>
+                    <button class="donation-card" onclick="selectDonation(200, this)">
+                        <span class="donation-amount">₹200</span>
+                        <span class="donation-label">Standard</span>
+                    </button>
+                    <button class="donation-card" onclick="selectDonation(500, this)">
+                        <span class="donation-amount">₹500</span>
+                        <span class="donation-label">Premium</span>
+                    </button>
+                </div>
+
+                <!-- Payment Methods -->
+                <div id="paymentSection" class="payment-section" style="display: none;">
+                    <h3>Select Payment Method</h3>
+                    <div class="payment-methods-grid">
+                        <button class="payment-method-card" onclick="processPayment('UPI')">
+                            <i class="fas fa-mobile-alt"></i>
+                            <span>UPI</span>
+                        </button>
+                        <button class="payment-method-card" onclick="processPayment('NET_BANKING')">
+                            <i class="fas fa-university"></i>
+                            <span>Net Banking</span>
+                        </button>
+                        <button class="payment-method-card" onclick="processPayment('PAYPAL')">
+                            <i class="fab fa-paypal"></i>
+                            <span>PayPal</span>
+                        </button>
+                        <button class="payment-method-card" onclick="processPayment('CARD')">
+                            <i class="fas fa-credit-card"></i>
+                            <span>Card</span>
+                        </button>
+                    </div>
+                    <p class="payment-info">💡 This is a demo interface. Real payment integration coming soon.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- THANK YOU MODAL (Premium) -->
+    <div id="thankYouModal" class="premium-modal thank-you-modal">
+        <div class="modal-dialog thank-you-dialog">
+            <div class="thank-you-content">
+                <div class="thank-you-animation">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h2>Thank You!</h2>
+                <p>Your support means everything to us.</p>
+                <button class="btn-primary premium-btn" onclick="closeThankYou()">
+                    Back to Home
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN LOGIN MODAL (Premium) -->
+    <div id="adminLoginModal" class="premium-modal">
+        <div class="modal-dialog login-dialog">
+            <button class="modal-dismiss" onclick="closeAdminLogin()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <div class="login-icon">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <h2>Dashboard Login</h2>
+                <p>Secure Access Portal</p>
+            </div>
+            <div class="modal-content-premium">
+                <!-- Login Form -->
+                <form id="loginForm" onsubmit="handleLogin(event)" novalidate>
+                    <!-- Role Selection -->
+                    <div class="form-field">
+                        <label for="loginRole">
+                            <i class="fas fa-users-cog"></i> Role
+                        </label>
+                        <div class="select-wrapper">
+                            <select id="loginRole" name="loginRole" required onchange="toggleCollegeField()">
+                                <option value="superAdmin">Super Admin</option>
+                                <option value="collegeAdmin">College Admin</option>
+                                <option value="student">Student (demo)</option>
+                            </select>
+                            <i class="fas fa-chevron-down select-icon"></i>
+                        </div>
+                    </div>
+
+                    <!-- College selector (hidden unless college admin) -->
+                    <div class="form-field" id="collegeSelectField" style="display:none;">
+                        <label for="loginCollege">
+                            <i class="fas fa-university"></i> College
+                        </label>
+                        <div class="select-wrapper">
+                            <select id="loginCollege" name="loginCollege" required>
+                                <option value="" disabled selected>Select college</option>
+                            </select>
+                            <i class="fas fa-chevron-down select-icon"></i>
+                        </div>
+                    </div>
+
+                    <!-- Username Field -->
+                    <div class="form-field">
+                        <label for="adminUsername">
+                            <i class="fas fa-user"></i> Username
+                        </label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="adminUsername" name="adminUsername" placeholder="Enter your username"
+                                autocomplete="off" required>
+                        </div>
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="form-field">
+                        <label for="adminPassword">
+                            <i class="fas fa-lock"></i> Password
+                        </label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="adminPassword" name="adminPassword"
+                                placeholder="Enter your password" autocomplete="off" required>
+                            <button type="button" class="password-toggle" title="Show/Hide Password"
+                                onclick="togglePassword(event)">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Error Message -->
+                    <div id="loginError" class="error-alert" style="display: none;">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span id="errorText"></span>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn-primary premium-btn" style="width: 100%; margin-top: 1.5rem;">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Sign In
+                    </button>
+
+                    <!-- Google Sign-In -->
+                    <div class="google-signin-divider">OR</div>
+                    <div class="google-btn-wrapper" id="googleSignInBtn"></div>
+
+                    <!-- Helper Text -->
+                    <p class="helper-text">
+                        Demo Credentials:<br>
+                        <strong>Super Admin</strong> – principal / admin123<br>
+                        <strong>College Admin</strong> – use credentials you set when creating college
+                        administrators<br>
+                        <strong>Student</strong> – use credentials from registration or test accounts
+                    </p>
+
+                    <!-- Toggle to registration -->
+                    <p class="helper-text" style="margin-top:0.5rem;">
+                        New user? <a href="#" onclick="showRegister();return false;">Register here</a>
+                    </p>
+                </form>
+
+                <!-- Registration Form (initially hidden) -->
+                <form id="registerForm" onsubmit="handleRegister(event)" novalidate style="display:none;">
+                    <!-- Username -->
+                    <div class="form-field">
+                        <label for="regUsername">
+                            <i class="fas fa-user"></i> Username
+                        </label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="regUsername" name="regUsername" placeholder="Choose a username"
+                                autocomplete="off" required>
+                        </div>
+                    </div>
+                    <!-- Password -->
+                    <div class="form-field">
+                        <label for="regPassword">
+                            <i class="fas fa-lock"></i> Password
+                        </label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="regPassword" name="regPassword" placeholder="Choose a password"
+                                autocomplete="off" required>
+                            <button type="button" class="password-toggle" title="Show/Hide Password"
+                                onclick="togglePassword(event)">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="registerError" class="error-alert" style="display:none;">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span id="registerErrorText"></span>
+                    </div>
+                    <button type="submit" class="btn-primary premium-btn" style="width:100%; margin-top:1.5rem;">
+                        <i class="fas fa-user-plus"></i> Register
+                    </button>
+
+                    <!-- Google Sign-Up -->
+                    <div class="google-signin-divider">OR</div>
+                    <div class="google-btn-wrapper" id="googleSignUpBtn"></div>
+                    <p class="helper-text" style="margin-top:0.5rem;">
+                        Already have an account? <a href="#" onclick="showLogin();return false;">Sign in</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- RATE TEACHER MODAL (Premium) -->
+    <!-- RATE TEACHER MODAL (Dynamic Form) -->
+    <div id="rateTeacherModal" class="premium-modal">
+        <div class="modal-dialog rate-dialog-new">
+            <button class="modal-dismiss" onclick="closeRateTeacher()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <h2>⭐ Rate Your Teacher</h2>
+                <p>Step-by-step evaluation form</p>
+            </div>
+            <div class="modal-content-premium">
+                <!-- Progress Steps -->
+                <div class="form-progress">
+                    <div class="progress-step active" data-step="1">
+                        <div class="progress-dot">1</div>
+                        <span>College</span>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step" data-step="2">
+                        <div class="progress-dot">2</div>
+                        <span>Year</span>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step" data-step="3">
+                        <div class="progress-dot">3</div>
+                        <span>Department</span>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step" data-step="4">
+                        <div class="progress-dot">4</div>
+                        <span>Semester</span>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step" data-step="5">
+                        <div class="progress-dot">5</div>
+                        <span>Subject</span>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step" data-step="6">
+                        <div class="progress-dot">6</div>
+                        <span>Teacher</span>
+                    </div>
+                </div>
+
+                <form id="newRatingForm" onsubmit="return false;" novalidate>
+                    <!-- Step 0: College Selection -->
+                    <div class="form-field">
+                        <label for="formCollege">
+                            <i class="fas fa-university"></i> College
+                        </label>
+                        <div class="select-wrapper">
+                            <select id="formCollege" name="formCollege" required>
+                                <option value="" disabled selected>Select a college</option>
+                            </select>
+                            <i class="fas fa-chevron-down select-icon"></i>
+                        </div>
+                    </div>
+
+                    <!-- Step 1: Year Selection -->
+                    <div class="form-field">
+                        <label for="formYear">
+                            <i class="fas fa-calendar"></i> Academic Year
+                        </label>
+                        <div class="select-wrapper">
+                            <select id="formYear" name="formYear" required>
+                                <option value="" disabled selected>Select a year</option>
+                            </select>
+                            <i class="fas fa-chevron-down select-icon"></i>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Department Selection -->
+                    <div class="form-field">
+                        <label for="formDepartment">
+                            <i class="fas fa-building"></i> Department
+                        </label>
+                        <div class="select-wrapper">
+                            <select id="formDepartment" name="formDepartment" required>
+                                <option value="" disabled selected>Select a department</option>
+                            </select>
+                            <i class="fas fa-chevron-down select-icon"></i>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Semester Selection (Dynamic) -->
+                    <div class="form-field">
+                        <label for="formSemester">
+                            <i class="fas fa-book-open"></i> Semester
+                        </label>
+                        <div class="select-wrapper">
+                            <select id="formSemester" name="formSemester" required disabled>
+                                <option value="" disabled selected>Select a semester</option>
+                            </select>
+                            <i class="fas fa-chevron-down select-icon"></i>
+                        </div>
+                        <small class="field-hint">Select a year first</small>
+                    </div>
+
+                    <!-- Step 4: Subject Selection (Dynamic) -->
+                    <div class="form-field">
+                        <label for="formSubject">
+                            <i class="fas fa-book"></i> Subject
+                        </label>
+                        <div class="select-wrapper">
+                            <select id="formSubject" name="formSubject" required disabled>
+                                <option value="" disabled selected>Select a subject</option>
+                            </select>
+                            <i class="fas fa-chevron-down select-icon"></i>
+                        </div>
+                        <div id="subjectContext" class="subject-context"></div>
+                    </div>
+
+                    <!-- Step 5: Teacher Selection (Dynamic) -->
+                    <div class="form-field">
+                        <label for="formTeacher">
+                            <i class="fas fa-user-tie"></i> Teacher Name
+                        </label>
+                        <div class="select-wrapper">
+                            <select id="formTeacher" name="formTeacher" required disabled>
+                                <option value="" disabled selected>Select a teacher</option>
+                            </select>
+                            <i class="fas fa-chevron-down select-icon"></i>
+                        </div>
+                        <small class="field-hint">Select a department first</small>
+                    </div>
+
+                    <!-- Divider -->
+                    <div class="form-divider"></div>
+
+                    <!-- Star Rating -->
+                    <div class="form-field">
+                        <label>
+                            <i class="fas fa-star"></i> Your Rating
+                        </label>
+                        <div class="star-rating-new">
+                            <input type="radio" name="newRating" value="1" id="newStar1">
+                            <label for="newStar1" class="star-label">★</label>
+
+                            <input type="radio" name="newRating" value="2" id="newStar2">
+                            <label for="newStar2" class="star-label">★</label>
+
+                            <input type="radio" name="newRating" value="3" id="newStar3">
+                            <label for="newStar3" class="star-label">★</label>
+
+                            <input type="radio" name="newRating" value="4" id="newStar4">
+                            <label for="newStar4" class="star-label">★</label>
+
+                            <input type="radio" name="newRating" value="5" id="newStar5">
+                            <label for="newStar5" class="star-label">★</label>
+                        </div>
+                        <div class="rating-feedback">
+                            <span id="ratingFeedback" class="rating-text">Select a rating</span>
+                        </div>
+                    </div>
+
+                    <!-- Feedback TextArea -->
+                    <div class="form-field">
+                        <label for="newFeedback">
+                            <i class="fas fa-pen-fancy"></i> Your Feedback
+                        </label>
+                        <textarea id="newFeedback"
+                            placeholder="Share your thoughts about the teacher's teaching methods, subject expertise, communication skills, and areas for improvement..."
+                            rows="4"></textarea>
+                        <div class="char-count">
+                            <span id="charCounter">0</span>/500 characters
+                        </div>
+                    </div>
+
+                    <!-- Anonymous Toggle -->
+                    <div class="form-checkbox">
+                        <input type="checkbox" id="newAnonymous">
+                        <label for="newAnonymous">Submit anonymously</label>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn-primary premium-btn submit-rating-btn" style="width: 100%;">
+                        <i class="fas fa-paper-plane"></i>
+                        <span>Submit Rating</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUCCESS MODAL (Premium) -->
+    <div id="successModal" class="premium-modal success-modal">
+        <div class="modal-dialog success-dialog">
+            <div class="success-animation">
+                <div class="checkmark">
+                    <i class="fas fa-check"></i>
+                </div>
+            </div>
+            <h2>Thank You!</h2>
+            <p>Your rating has been submitted successfully</p>
+            <p class="success-subtext">Your feedback helps improve teaching quality</p>
+            <button class="btn-primary premium-btn" onclick="closeSuccess()">
+                Back to Home
+            </button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="premium-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>EduRate TN</h3>
+                <p>Empowering educational excellence in Tamil Nadu</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#" onclick="openAboutUs(event)">About</a></li>
+                    <li><a href="#" onclick="openContactUs(event)">Contact</a></li>
+                    <li><a href="#" onclick="openSupportUs(event)">Support</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="footer-socials">
+                    <a href="https://youtube.com/@noah1711" target="_blank"><i class="fab fa-youtube"></i></a>
+                    <a href="https://instagram.com/noah1711" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-discord"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EduRate TN. Made with <i class="fas fa-heart"></i> by Giftlin Sam & Team</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="./static/form-data.js"></script>
+    <script src="./static/theme-system.js"></script>
+    <script src="./static/form-logic.js"></script>
+    <!-- load core interaction script which now includes login handler -->
+    <script src="./static/script.js"></script>
+    <!-- authentication logic handled in script.js now; removed auth-logic.js -->
+    <script src="./static/premium.js"></script>
+    <script src="./static/interactions.js"></script>
+    <script src="./static/google-auth.js"></script>
+</body>
+
+</html>

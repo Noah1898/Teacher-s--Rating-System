@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Institution Setup - EduRate TN</title>
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/premium.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* Setup Wizard Specific Styles */
+        body {
+            background-color: var(--bg-secondary);
+            padding-top: 80px;
+        }
+
+        .setup-container {
+            max-width: 900px;
+            margin: 2rem auto;
+            background: var(--bg-primary);
+            border-radius: var(--radius-2xl);
+            box-shadow: var(--shadow-xl);
+            padding: 3rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .setup-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.5rem;
+        }
+
+        .setup-header h1 {
+            font-family: var(--font-display);
+            color: var(--primary);
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .setup-header p {
+            color: var(--text-secondary);
+        }
+
+        .setup-step {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .setup-step.active {
+            display: block;
+        }
+
+        .setup-footer {
+            margin-top: 3rem;
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1.5rem;
+        }
+
+        /* Type Selector Cards */
+        .type-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .type-card {
+            background: white;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: 2.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .type-card:hover {
+            border-color: var(--primary-light);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .type-card.selected {
+            border-color: var(--primary);
+            background: rgba(107, 191, 89, 0.05);
+            /* very light green */
+            box-shadow: 0 0 0 3px rgba(26, 60, 52, 0.1);
+        }
+
+        .type-card i {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .type-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Dynamic Content Wrapper Customization */
+        .dynamic-list {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .dynamic-item {
+            background: white;
+            padding: 1.25rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .remove-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(209, 67, 67, 0.1);
+            color: var(--danger);
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .remove-btn:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        .add-new-btn {
+            background: none;
+            border: 2px dashed var(--border-color);
+            color: var(--primary);
+            width: 100%;
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.2s;
+        }
+
+        .add-new-btn:hover {
+            border-color: var(--primary);
+            background: rgba(26, 60, 52, 0.05);
+        }
+
+        .tag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .tag {
+            background: var(--primary-light);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tag-remove {
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="premium-navbar">
+        <div class="nav-wrapper">
+            <a href="index.html" class="nav-brand">
+                <div class="brand-icon">🎓</div>
+                <div class="brand-text">
+                    <h1>EduRate TN</h1>
+                    <p>Setup Wizard</p>
+                </div>
+            </a>
+            <div style="font-weight: 500; color: var(--text-secondary);">
+                <i class="fas fa-user-circle"></i> <span id="adminNameDisplay">Admin</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Background Decoration -->
+    <div class="hero-gradient"
+        style="z-index: 0; opacity: 0.3; height: 300px; position: absolute; top: 0; left: 0; right: 0;"></div>
+
+    <div class="setup-container">
+        <div class="setup-header">
+            <h1>Institution Setup</h1>
+            <p>Let's map out your academic structure. You can edit this later.</p>
+
+            <!-- Progress Tracker -->
+            <div style="display: flex; justify-content: center; gap: 10px; margin-top: 20px;">
+                <div id="prog-1" style="height: 4px; width: 40px; background: var(--primary); border-radius: 2px;">
+                </div>
+                <div id="prog-2" style="height: 4px; width: 40px; background: var(--border-color); border-radius: 2px;">
+                </div>
+                <div id="prog-3" style="height: 4px; width: 40px; background: var(--border-color); border-radius: 2px;">
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 1: Basic Info -->
+        <div id="step1" class="setup-step active">
+            <h2 style="margin-bottom: 1.5rem;"><i class="fas fa-info-circle"></i> Basic Information</h2>
+
+            <div class="form-field">
+                <label>Institution Name</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-university"></i>
+                    <input type="text" id="instName" class="premium-input" placeholder="e.g. Konam Engineering College"
+                        required>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem;">Select Institution Type</h3>
+            <div class="type-grid">
+                <div class="type-card" onclick="selectType('school')" id="type-school">
+                    <i class="fas fa-school"></i>
+                    <h3>School</h3>
+                    <p class="text-secondary">Classes 1st - 12th</p>
+                </div>
+                <div class="type-card" onclick="selectType('college')" id="type-college">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>College</h3>
+                    <p class="text-secondary">Engineering, Arts, Science</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 2A: School Builder -->
+        <div id="step2-school" class="setup-step">
+            <h2 style="margin-bottom: 1.5rem;"><i class="fas fa-chalkboard"></i> Build School Structure</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 1rem;">Add the classes offered by your school, then
+                add subjects and teachers to each class.</p>
+
+            <div id="schoolClassesContainer">
+                <!-- Dynamic classes injected here by JS -->
+            </div>
+
+            <button class="add-new-btn" onclick="addSchoolClass()">
+                <i class="fas fa-plus"></i> Add New Class
+            </button>
+        </div>
+
+        <!-- STEP 2B: College Builder -->
+        <div id="step2-college" class="setup-step">
+            <h2 style="margin-bottom: 1.5rem;"><i class="fas fa-sitemap"></i> Build College Structure</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 1rem;">Add the departments in your college. The
+                system will auto-populate 8 semesters of standard Tamil Nadu Engineering subjects and dummy teachers,
+                which you can customize.</p>
+
+            <div class="form-field">
+                <label>Add a predefined Department</label>
+                <div style="display: flex; gap: 10px;">
+                    <select id="predefinedDepts" class="premium-input" style="flex: 1;">
+                        <option value="" selected disabled>Select a department...</option>
+                        <!-- Injected by JS mapping to tn-engineering-colleges.js keys -->
+                    </select>
+                    <button class="btn-primary premium-btn" style="padding: 10px 15px;"
+                        onclick="addPredefinedDepartment()">Add</button>
+                </div>
+            </div>
+
+            <div id="collegeDepartmentsContainer" class="dynamic-list">
+                <!-- Departments rendered here -->
+            </div>
+
+            <button class="add-new-btn" onclick="addCustomDepartment()">
+                <i class="fas fa-plus"></i> Add Custom Blank Department
+            </button>
+        </div>
+
+        <!-- STEP 3: Review & Save -->
+        <div id="step3" class="setup-step">
+            <div style="text-align: center; padding: 2rem 0;">
+                <i class="fas fa-check-circle" style="font-size: 4rem; color: var(--success); margin-bottom: 1rem;"></i>
+                <h2>Structure Ready!</h2>
+                <p style="color: var(--text-secondary); font-size: 1.1rem; max-width: 500px; margin: 1rem auto;">
+                    Your academic structure has been successfully mapped. Students will now be able to select their
+                    exact subjects and evaluate the assigned teachers.
+                </p>
+                <div id="summaryBox"
+                    style="background: var(--bg-secondary); padding: 1.5rem; border-radius: var(--radius-lg); display: inline-block; text-align: left; margin-top: 1.5rem; border: 1px solid var(--border-color);">
+                    <!-- Summary injected here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Buttons -->
+        <div class="setup-footer">
+            <button id="btnBack" class="btn-secondary premium-btn" style="display: none;" onclick="goBack()">
+                <i class="fas fa-arrow-left"></i> Back
+            </button>
+            <div style="flex: 1;"></div>
+            <button id="btnNext" class="btn-primary premium-btn" onclick="goNext()">
+                Next Step <i class="fas fa-arrow-right"></i>
+            </button>
+            <button id="btnSave" class="btn-primary premium-btn" style="display: none; background: var(--success);"
+                onclick="finalizeSetup()">
+                <i class="fas fa-save"></i> Save & Launch
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/static/premium.js"></script>
+    <script src="/static/tn-engineering-colleges.js"></script>
+    <script src="/static/institution-builder.js"></script>
+</body>
+
+</html>

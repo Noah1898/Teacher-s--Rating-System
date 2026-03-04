@@ -1,0 +1,26 @@
+----------------------------------
+Date: 2026-02-06
+Department: Computer Science
+Teacher: Dr. Rajesh Kumar
+Subject: Data Structures
+Rating: 5
+Feedback: Excellent teaching methods and very helpful!
+----------------------------------
+----------------------------------
+Date: 2026-02-17 12:57:59
+Department: Computer Science
+Teacher: Dr. Smith
+Subject: Data Structures
+Rating: 5
+Feedback: Great teacher!
+----------------------------------
+----------------------------------
+Date: 2026-02-17 13:00:39
+Department: Electronics
+Teacher: Dr. Johnson
+Subject: Digital Electronics
+Rating: 4
+Feedback: Good course
+College: Tech College
+Student: bob
+----------------------------------

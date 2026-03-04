@@ -1,0 +1,1288 @@
+{
+  "colleges": [
+    {
+      "id": "KPC001",
+      "name": "Konam Polytechnic College",
+      "type": "Polytechnic",
+      "address": "Konam, Kanchipuram District, Tamil Nadu 631502",
+      "email": "info@konampolytechnic.edu.in",
+      "phone": "+91-44-2725-1234",
+      "theme_color": "#1e40af",
+      "logo": "📚",
+      "description": "Premier Polytechnic Institution offering Diploma Programs in Engineering",
+      "admins": [
+        {
+          "username": "kpc_admin",
+          "password": "KPC@Admin123",
+          "name": "Dr. R. Sampathkumar",
+          "role": "Principal"
+        }
+      ],
+      "departments": [
+        {
+          "id": "MECH-POLY",
+          "name": "Mechanical Engineering (Diploma)",
+          "degree_type": "Diploma",
+          "duration_years": 3,
+          "hod": {
+            "name": "Mr. K. Rajesh",
+            "qualification": "M.E",
+            "experience_years": 10,
+            "staff_id": "ME001"
+          },
+          "years": [
+            {
+              "year_number": 1,
+              "semesters": [
+                {
+                  "semester_number": 1,
+                  "subjects": [
+                    {
+                      "code": "ME1101",
+                      "name": "Engineering Mathematics",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Mr. S. Prakash",
+                        "qualification": "M.E",
+                        "experience_years": 8,
+                        "staff_id": "ME002"
+                      }
+                    },
+                    {
+                      "code": "ME1102",
+                      "name": "Engineering Physics",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Ms. R. Kavitha",
+                        "qualification": "M.Sc",
+                        "experience_years": 6,
+                        "staff_id": "ME003"
+                      }
+                    },
+                    {
+                      "code": "ME1103",
+                      "name": "Engineering Chemistry",
+                      "credits": 3,
+                      "teacher": {
+                        "name": "Mr. M. Aravind",
+                        "qualification": "M.Sc",
+                        "experience_years": 7,
+                        "staff_id": "ME004"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "semester_number": 2,
+                  "subjects": [
+                    {
+                      "code": "ME1201",
+                      "name": "Engineering Graphics",
+                      "credits": 3,
+                      "teacher": {
+                        "name": "Mr. D. Senthil",
+                        "qualification": "M.E",
+                        "experience_years": 9,
+                        "staff_id": "ME005"
+                      }
+                    },
+                    {
+                      "code": "ME1202",
+                      "name": "Mechanics of Solids",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Mr. M. Aravind",
+                        "qualification": "M.Sc",
+                        "experience_years": 7,
+                        "staff_id": "ME004"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "year_number": 2,
+              "semesters": [
+                {
+                  "semester_number": 3,
+                  "subjects": [
+                    {
+                      "code": "ME2301",
+                      "name": "Thermodynamics",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Mr. K. Rajesh",
+                        "qualification": "M.E",
+                        "experience_years": 10,
+                        "staff_id": "ME001"
+                      }
+                    },
+                    {
+                      "code": "ME2302",
+                      "name": "Engineering Drawing",
+                      "credits": 3,
+                      "teacher": {
+                        "name": "Mr. D. Senthil",
+                        "qualification": "M.E",
+                        "experience_years": 9,
+                        "staff_id": "ME005"
+                      }
+                    },
+                    {
+                      "code": "ME2303",
+                      "name": "Workshop Practice",
+                      "credits": 3,
+                      "teacher": {
+                        "name": "Mr. A. Murugan",
+                        "qualification": "B.E",
+                        "experience_years": 12,
+                        "staff_id": "ME006"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "semester_number": 4,
+                  "subjects": [
+                    {
+                      "code": "ME2401",
+                      "name": "Fluid Mechanics",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Mr. K. Rajesh",
+                        "qualification": "M.E",
+                        "experience_years": 10,
+                        "staff_id": "ME001"
+                      }
+                    },
+                    {
+                      "code": "ME2402",
+                      "name": "Machining & Machine Tools",
+                      "credits": 3,
+                      "teacher": {
+                        "name": "Mr. A. Murugan",
+                        "qualification": "B.E",
+                        "experience_years": 12,
+                        "staff_id": "ME006"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "year_number": 3,
+              "semesters": [
+                {
+                  "semester_number": 5,
+                  "subjects": [
+                    {
+                      "code": "ME3501",
+                      "name": "Manufacturing Technology",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Mr. T. Harish",
+                        "qualification": "M.E",
+                        "experience_years": 11,
+                        "staff_id": "ME007"
+                      }
+                    },
+                    {
+                      "code": "ME3502",
+                      "name": "Industrial Engineering",
+                      "credits": 3,
+                      "teacher": {
+                        "name": "Mr. V. Kumar",
+                        "qualification": "M.E",
+                        "experience_years": 9,
+                        "staff_id": "ME008"
+                      }
+                    },
+                    {
+                      "code": "ME3503",
+                      "name": "CAD Lab",
+                      "credits": 2,
+                      "teacher": {
+                        "name": "Ms. P. Divya",
+                        "qualification": "M.E",
+                        "experience_years": 5,
+                        "staff_id": "ME009"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "semester_number": 6,
+                  "subjects": [
+                    {
+                      "code": "ME3601",
+                      "name": "Project Work",
+                      "credits": 8,
+                      "teacher": {
+                        "name": "Mr. T. Harish",
+                        "qualification": "M.E",
+                        "experience_years": 11,
+                        "staff_id": "ME007"
+                      }
+                    },
+                    {
+                      "code": "ME3602",
+                      "name": "Internship",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Mr. V. Kumar",
+                        "qualification": "M.E",
+                        "experience_years": 9,
+                        "staff_id": "ME008"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EEE-POLY",
+          "name": "Electrical & Electronics Engineering (Diploma)",
+          "degree_type": "Diploma",
+          "duration_years": 3,
+          "hod": {
+            "name": "Mr. R. Dinesh",
+            "qualification": "M.E",
+            "experience_years": 8,
+            "staff_id": "EE001"
+          },
+          "years": [
+            {
+              "year_number": 1,
+              "semesters": [
+                {
+                  "semester_number": 1,
+                  "subjects": [
+                    {
+                      "code": "EE1101",
+                      "name": "Basic Electrical Engineering",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Mr. S. Vignesh",
+                        "qualification": "M.E",
+                        "experience_years": 7,
+                        "staff_id": "EE002"
+                      }
+                    },
+                    {
+                      "code": "EE1102",
+                      "name": "Mathematics I",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Ms. L. Priya",
+                        "qualification": "M.Sc",
+                        "experience_years": 5,
+                        "staff_id": "EE003"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "semester_number": 2,
+                  "subjects": [
+                    {
+                      "code": "EE1201",
+                      "name": "Basic Electronics",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Mr. S. Vignesh",
+                        "qualification": "M.E",
+                        "experience_years": 7,
+                        "staff_id": "EE002"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "year_number": 2,
+              "semesters": [
+                {
+                  "semester_number": 3,
+                  "subjects": [
+                    {
+                      "code": "EE2301",
+                      "name": "Electrical Machines I",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Mr. R. Dinesh",
+                        "qualification": "M.E",
+                        "experience_years": 8,
+                        "staff_id": "EE001"
+                      }
+                    },
+                    {
+                      "code": "EE2302",
+                      "name": "Circuit Theory",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Mr. G. Anand",
+                        "qualification": "M.E",
+                        "experience_years": 6,
+                        "staff_id": "EE004"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "semester_number": 4,
+                  "subjects": [
+                    {
+                      "code": "EE2401",
+                      "name": "Electrical Machines II",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Mr. R. Dinesh",
+                        "qualification": "M.E",
+                        "experience_years": 8,
+                        "staff_id": "EE001"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "year_number": 3,
+              "semesters": [
+                {
+                  "semester_number": 5,
+                  "subjects": [
+                    {
+                      "code": "EE3501",
+                      "name": "Power Systems",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Mr. P. Karthik",
+                        "qualification": "M.E",
+                        "experience_years": 10,
+                        "staff_id": "EE005"
+                      }
+                    },
+                    {
+                      "code": "EE3502",
+                      "name": "Control Systems",
+                      "credits": 3,
+                      "teacher": {
+                        "name": "Ms. N. Shalini",
+                        "qualification": "M.E",
+                        "experience_years": 7,
+                        "staff_id": "EE006"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "semester_number": 6,
+                  "subjects": [
+                    {
+                      "code": "EE3601",
+                      "name": "Final Project",
+                      "credits": 12,
+                      "teacher": {
+                        "name": "Mr. P. Karthik",
+                        "qualification": "M.E",
+                        "experience_years": 10,
+                        "staff_id": "EE005"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "KEC001",
+      "name": "Konam Engineering College",
+      "type": "Engineering",
+      "address": "Konam, Kanchipuram District, Tamil Nadu 631502",
+      "email": "info@konamengineering.edu.in",
+      "phone": "+91-44-2726-5678",
+      "theme_color": "#dc2626",
+      "logo": "🏗️",
+      "description": "Accredited Engineering Institution offering B.E Programs",
+      "admins": [
+        {
+          "username": "kec_admin",
+          "password": "KEC@Admin123",
+          "name": "Dr. S. Abhinaya",
+          "role": "Principal"
+        }
+      ],
+      "departments": [
+        {
+          "id": "CSE-BE",
+          "name": "Computer Science Engineering (B.E)",
+          "degree_type": "Bachelor of Engineering",
+          "duration_years": 4,
+          "hod": {
+            "name": "Dr. M. Anitha",
+            "qualification": "PhD",
+            "experience_years": 12,
+            "staff_id": "CSE001"
+          },
+          "years": [
+            {
+              "year_number": 1,
+              "semesters": [
+                {
+                  "semester_number": 1,
+                  "subjects": [
+                    {
+                      "code": "CS1101",
+                      "name": "Engineering Mathematics I",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Dr. M. Anitha",
+                        "qualification": "PhD",
+                        "experience_years": 12,
+                        "staff_id": "CSE001"
+                      }
+                    },
+                    {
+                      "code": "CS1102",
+                      "name": "Programming in C",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Mr. R. Suresh",
+                        "qualification": "M.E",
+                        "experience_years": 9,
+                        "staff_id": "CSE002"
+                      }
+                    },
+                    {
+                      "code": "CS1103",
+                      "name": "Physics for Engineers",
+                      "credits": 3,
+                      "teacher": {
+                        "name": "Ms. J. Deepa",
+                        "qualification": "M.Sc",
+                        "experience_years": 8,
+                        "staff_id": "CSE003"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "semester_number": 2,
+                  "subjects": [
+                    {
+                      "code": "CS1201",
+                      "name": "Engineering Mathematics II",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Dr. M. Anitha",
+                        "qualification": "PhD",
+                        "experience_years": 12,
+                        "staff_id": "CSE001"
+                      }
+                    },
+                    {
+                      "code": "CS1202",
+                      "name": "Digital Electronics",
+                      "credits": 3,
+                      "teacher": {
+                        "name": "Mr. R. Suresh",
+                        "qualification": "M.E",
+                        "experience_years": 9,
+                        "staff_id": "CSE002"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "year_number": 2,
+              "semesters": [
+                {
+                  "semester_number": 3,
+                  "subjects": [
+                    {
+                      "code": "CS2301",
+                      "name": "Data Structures (CS302)",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Mr. K. Pradeep",
+                        "qualification": "M.E",
+                        "experience_years": 8,
+                        "staff_id": "CSE004"
+                      }
+                    },
+                    {
+                      "code": "CS2302",
+                      "name": "Digital Logic Design",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Ms. T. Meena",
+                        "qualification": "M.E",
+                        "experience_years": 6,
+                        "staff_id": "CSE005"
+                      }
+                    },
+                    {
+                      "code": "CS2303",
+                      "name": "OOPS using Java",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Mr. V. Arjun",
+                        "qualification": "M.E",
+                        "experience_years": 7,
+                        "staff_id": "CSE006"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "semester_number": 4,
+                  "subjects": [
+                    {
+                      "code": "CS2401",
+                      "name": "Design and Analysis of Algorithms",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Mr. K. Pradeep",
+                        "qualification": "M.E",
+                        "experience_years": 8,
+                        "staff_id": "CSE004"
+                      }
+                    },
+                    {
+                      "code": "CS2402",
+                      "name": "Microprocessors and Microcontrollers",
+                      "credits": 3,
+                      "teacher": {
+                        "name": "Ms. T. Meena",
+                        "qualification": "M.E",
+                        "experience_years": 6,
+                        "staff_id": "CSE005"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "year_number": 3,
+              "semesters": [
+                {
+                  "semester_number": 5,
+                  "subjects": [
+                    {
+                      "code": "CS3501",
+                      "name": "DBMS (CS501)",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Dr. S. Lakshmi",
+                        "qualification": "PhD",
+                        "experience_years": 14,
+                        "staff_id": "CSE007"
+                      }
+                    },
+                    {
+                      "code": "CS3502",
+                      "name": "Operating Systems",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Mr. R. Naveen",
+                        "qualification": "M.E",
+                        "experience_years": 9,
+                        "staff_id": "CSE008"
+                      }
+                    },
+                    {
+                      "code": "CS3503",
+                      "name": "Computer Networks",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Mr. P. Hari",
+                        "qualification": "M.E",
+                        "experience_years": 10,
+                        "staff_id": "CSE009"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "semester_number": 6,
+                  "subjects": [
+                    {
+                      "code": "CS3601",
+                      "name": "Web Technologies",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Mr. P. Hari",
+                        "qualification": "M.E",
+                        "experience_years": 10,
+                        "staff_id": "CSE009"
+                      }
+                    },
+                    {
+                      "code": "CS3602",
+                      "name": "Software Engineering",
+                      "credits": 3,
+                      "teacher": {
+                        "name": "Dr. S. Lakshmi",
+                        "qualification": "PhD",
+                        "experience_years": 14,
+                        "staff_id": "CSE007"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "year_number": 4,
+              "semesters": [
+                {
+                  "semester_number": 7,
+                  "subjects": [
+                    {
+                      "code": "CS4701",
+                      "name": "Artificial Intelligence",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Dr. V. Bharath",
+                        "qualification": "PhD",
+                        "experience_years": 15,
+                        "staff_id": "CSE010"
+                      }
+                    },
+                    {
+                      "code": "CS4702",
+                      "name": "Machine Learning",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Ms. N. Kavya",
+                        "qualification": "M.E",
+                        "experience_years": 6,
+                        "staff_id": "CSE011"
+                      }
+                    },
+                    {
+                      "code": "CS4703",
+                      "name": "Cloud Computing",
+                      "credits": 3,
+                      "teacher": {
+                        "name": "Mr. S. Kiran",
+                        "qualification": "M.E",
+                        "experience_years": 8,
+                        "staff_id": "CSE012"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "semester_number": 8,
+                  "subjects": [
+                    {
+                      "code": "CS4801",
+                      "name": "Project Work",
+                      "credits": 12,
+                      "teacher": {
+                        "name": "Dr. V. Bharath",
+                        "qualification": "PhD",
+                        "experience_years": 15,
+                        "staff_id": "CSE010"
+                      }
+                    },
+                    {
+                      "code": "CS4802",
+                      "name": "Internship/Industrial Training",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Ms. N. Kavya",
+                        "qualification": "M.E",
+                        "experience_years": 6,
+                        "staff_id": "CSE011"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MECH-BE",
+          "name": "Mechanical Engineering (B.E)",
+          "degree_type": "Bachelor of Engineering",
+          "duration_years": 4,
+          "hod": {
+            "name": "Dr. S. Vinoth",
+            "qualification": "PhD",
+            "experience_years": 13,
+            "staff_id": "MECH001"
+          },
+          "years": [
+            {
+              "year_number": 1,
+              "semesters": [
+                {
+                  "semester_number": 1,
+                  "subjects": [
+                    {
+                      "code": "ME1101",
+                      "name": "Engineering Mechanics",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Mr. A. Manoj",
+                        "qualification": "M.E",
+                        "experience_years": 9,
+                        "staff_id": "MECH002"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "year_number": 2,
+              "semesters": [
+                {
+                  "semester_number": 3,
+                  "subjects": [
+                    {
+                      "code": "ME2301",
+                      "name": "Fluid Mechanics",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Mr. R. Vivek",
+                        "qualification": "M.E",
+                        "experience_years": 11,
+                        "staff_id": "MECH003"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "year_number": 3,
+              "semesters": [
+                {
+                  "semester_number": 5,
+                  "subjects": [
+                    {
+                      "code": "ME3501",
+                      "name": "Heat Transfer",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Dr. S. Vinoth",
+                        "qualification": "PhD",
+                        "experience_years": 13,
+                        "staff_id": "MECH001"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "year_number": 4,
+              "semesters": [
+                {
+                  "semester_number": 7,
+                  "subjects": [
+                    {
+                      "code": "ME4701",
+                      "name": "Machine Design",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Mr. P. Sanjay",
+                        "qualification": "M.E",
+                        "experience_years": 8,
+                        "staff_id": "MECH004"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRM001",
+      "name": "SRM College",
+      "type": "Engineering",
+      "address": "Vadapalani, Chennai, Tamil Nadu 600026",
+      "email": "info@srmcollege.edu.in",
+      "phone": "+91-44-4271-7000",
+      "theme_color": "#ea580c",
+      "logo": "🚀",
+      "description": "Prestigious Engineering College with Focus on Innovation & Technology",
+      "admins": [
+        {
+          "username": "srm_admin",
+          "password": "SRM@Admin123",
+          "name": "Dr. P. Varadarajan",
+          "role": "Vice-Chancellor"
+        }
+      ],
+      "departments": [
+        {
+          "id": "IT-SRM",
+          "name": "Information Technology",
+          "degree_type": "Bachelor of Engineering",
+          "duration_years": 4,
+          "hod": {
+            "name": "Dr. V. Gokul",
+            "qualification": "PhD",
+            "experience_years": 12,
+            "staff_id": "IT001"
+          },
+          "years": [
+            {
+              "year_number": 1,
+              "semesters": [
+                {
+                  "semester_number": 1,
+                  "subjects": [
+                    {
+                      "code": "IT1101",
+                      "name": "Python Programming",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Ms. R. Swetha",
+                        "qualification": "M.E",
+                        "experience_years": 6,
+                        "staff_id": "IT002"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "year_number": 2,
+              "semesters": [
+                {
+                  "semester_number": 3,
+                  "subjects": [
+                    {
+                      "code": "IT2301",
+                      "name": "Web Technologies",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Mr. K. Ajay",
+                        "qualification": "M.E",
+                        "experience_years": 7,
+                        "staff_id": "IT003"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "year_number": 3,
+              "semesters": [
+                {
+                  "semester_number": 5,
+                  "subjects": [
+                    {
+                      "code": "IT3501",
+                      "name": "Cyber Security",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Dr. V. Gokul",
+                        "qualification": "PhD",
+                        "experience_years": 12,
+                        "staff_id": "IT001"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "year_number": 4,
+              "semesters": [
+                {
+                  "semester_number": 7,
+                  "subjects": [
+                    {
+                      "code": "IT4701",
+                      "name": "Data Analytics",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Ms. A. Monisha",
+                        "qualification": "M.E",
+                        "experience_years": 5,
+                        "staff_id": "IT004"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ECE-SRM",
+          "name": "Electronics & Communication Engineering",
+          "degree_type": "Bachelor of Engineering",
+          "duration_years": 4,
+          "hod": {
+            "name": "Dr. S. Praveen",
+            "qualification": "PhD",
+            "experience_years": 13,
+            "staff_id": "ECE001"
+          },
+          "years": [
+            {
+              "year_number": 1,
+              "semesters": [
+                {
+                  "semester_number": 1,
+                  "subjects": [
+                    {
+                      "code": "EC1101",
+                      "name": "Signals & Systems",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Mr. D. Kannan",
+                        "qualification": "M.E",
+                        "experience_years": 8,
+                        "staff_id": "ECE002"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "year_number": 2,
+              "semesters": [
+                {
+                  "semester_number": 3,
+                  "subjects": [
+                    {
+                      "code": "EC2301",
+                      "name": "Microprocessors",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Ms. L. Harini",
+                        "qualification": "M.E",
+                        "experience_years": 6,
+                        "staff_id": "ECE003"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "year_number": 3,
+              "semesters": [
+                {
+                  "semester_number": 5,
+                  "subjects": [
+                    {
+                      "code": "EC3501",
+                      "name": "VLSI Design",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Dr. S. Praveen",
+                        "qualification": "PhD",
+                        "experience_years": 13,
+                        "staff_id": "ECE001"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HCC001",
+      "name": "Holy Cross College",
+      "type": "Arts & Science",
+      "address": "Triplicane, Chennai, Tamil Nadu 600005",
+      "email": "info@holycrosscollege.edu.in",
+      "phone": "+91-44-2848-3000",
+      "theme_color": "#7c2d12",
+      "logo": "✝️",
+      "description": "Eminent Arts & Science Autonomous College with Heritage of Excellence",
+      "admins": [
+        {
+          "username": "hcc_admin",
+          "password": "HCC@Admin123",
+          "name": "Rev. Dr. S. Alphonse",
+          "role": "Principal"
+        }
+      ],
+      "departments": [
+        {
+          "id": "BSC-CS",
+          "name": "B.Sc Computer Science",
+          "degree_type": "Bachelor of Science",
+          "duration_years": 3,
+          "hod": {
+            "name": "Ms. A. Jennifer",
+            "qualification": "M.Sc",
+            "experience_years": 7,
+            "staff_id": "BSCS001"
+          },
+          "years": [
+            {
+              "year_number": 1,
+              "semesters": [
+                {
+                  "semester_number": 1,
+                  "subjects": [
+                    {
+                      "code": "CS1101",
+                      "name": "Computer Fundamentals",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Ms. A. Jennifer",
+                        "qualification": "M.Sc",
+                        "experience_years": 7,
+                        "staff_id": "BSCS001"
+                      }
+                    },
+                    {
+                      "code": "CS1102",
+                      "name": "C Programming",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Ms. R. Maria",
+                        "qualification": "M.Sc",
+                        "experience_years": 6,
+                        "staff_id": "BSCS002"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "semester_number": 2,
+                  "subjects": [
+                    {
+                      "code": "CS1201",
+                      "name": "Web Design Basics",
+                      "credits": 3,
+                      "teacher": {
+                        "name": "Ms. R. Maria",
+                        "qualification": "M.Sc",
+                        "experience_years": 6,
+                        "staff_id": "BSCS002"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "year_number": 2,
+              "semesters": [
+                {
+                  "semester_number": 3,
+                  "subjects": [
+                    {
+                      "code": "CS2301",
+                      "name": "Data Structures",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Ms. P. Rani",
+                        "qualification": "M.Sc",
+                        "experience_years": 8,
+                        "staff_id": "BSCS003"
+                      }
+                    },
+                    {
+                      "code": "CS2302",
+                      "name": "DBMS",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Ms. J. Christy",
+                        "qualification": "M.Sc",
+                        "experience_years": 9,
+                        "staff_id": "BSCS004"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "semester_number": 4,
+                  "subjects": [
+                    {
+                      "code": "CS2401",
+                      "name": "Java Programming",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Ms. P. Rani",
+                        "qualification": "M.Sc",
+                        "experience_years": 8,
+                        "staff_id": "BSCS003"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "year_number": 3,
+              "semesters": [
+                {
+                  "semester_number": 5,
+                  "subjects": [
+                    {
+                      "code": "CS3501",
+                      "name": "Software Engineering",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Ms. A. Roseline",
+                        "qualification": "M.Sc",
+                        "experience_years": 7,
+                        "staff_id": "BSCS005"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "semester_number": 6,
+                  "subjects": [
+                    {
+                      "code": "CS3601",
+                      "name": "Project Work",
+                      "credits": 6,
+                      "teacher": {
+                        "name": "Ms. A. Roseline",
+                        "qualification": "M.Sc",
+                        "experience_years": 7,
+                        "staff_id": "BSCS005"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BCOM",
+          "name": "B.Com",
+          "degree_type": "Bachelor of Commerce",
+          "duration_years": 3,
+          "hod": {
+            "name": "Mr. P. Joseph",
+            "qualification": "M.Com",
+            "experience_years": 10,
+            "staff_id": "COM001"
+          },
+          "years": [
+            {
+              "year_number": 1,
+              "semesters": [
+                {
+                  "semester_number": 1,
+                  "subjects": [
+                    {
+                      "code": "COM1101",
+                      "name": "Financial Accounting",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Mr. P. Joseph",
+                        "qualification": "M.Com",
+                        "experience_years": 10,
+                        "staff_id": "COM001"
+                      }
+                    },
+                    {
+                      "code": "COM1102",
+                      "name": "Business Law",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Ms. L. Grace",
+                        "qualification": "M.Com",
+                        "experience_years": 8,
+                        "staff_id": "COM002"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "semester_number": 2,
+                  "subjects": [
+                    {
+                      "code": "COM1201",
+                      "name": "Cost Accounting",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Mr. P. Joseph",
+                        "qualification": "M.Com",
+                        "experience_years": 10,
+                        "staff_id": "COM001"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "year_number": 2,
+              "semesters": [
+                {
+                  "semester_number": 3,
+                  "subjects": [
+                    {
+                      "code": "COM2301",
+                      "name": "Corporate Accounting",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Mr. D. Antony",
+                        "qualification": "M.Com",
+                        "experience_years": 9,
+                        "staff_id": "COM003"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "year_number": 3,
+              "semesters": [
+                {
+                  "semester_number": 5,
+                  "subjects": [
+                    {
+                      "code": "COM3501",
+                      "name": "Income Tax",
+                      "credits": 4,
+                      "teacher": {
+                        "name": "Ms. R. Helen",
+                        "qualification": "M.Com",
+                        "experience_years": 7,
+                        "staff_id": "COM004"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
